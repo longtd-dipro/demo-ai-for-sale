@@ -1,0 +1,39 @@
+# Dependencies
+repositories/*/node_modules/
+repositories/*/.pnp
+repositories/*/.pnp.js
+
+# Next.js
+repositories/*/.next/
+repositories/*/out/
+repositories/*/build/
+repositories/*/.vercel
+
+# Environment
+.env
+.env.*
+!.env.example
+repositories/*/.env
+repositories/*/.env.*
+!repositories/*/.env.example
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# MkDocs build output
+site/
+
+# Claude local settings (keep settings.json but not local overrides)
+.claude/settings.local.json
