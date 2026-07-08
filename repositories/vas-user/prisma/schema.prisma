@@ -1,0 +1,199 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Property {
+  id              String          @id @default(uuid())
+  property_code   String?         @unique
+  title           String
+  price           Float
+  address         String
+  nearest_station String?
+  building_age    Int?
+  floor_area      Float?
+  yield           Float?
+  image_urls      Json?
+  source_platform Platform
+  source_url      String?
+  latitude        Float?
+  longitude       Float?
+  created_at      DateTime       @default(now())
+  updated_at      DateTime       @updatedAt
+  simulations     VasSimulation[]
+  purchases       Purchase[]
+
+  @@map("properties")
+}
+
+model Purchase {
+  id                    String             @id @default(uuid())
+  property_id           String
+  property              Property           @relation(fields: [property_id], references: [id])
+  user_id               String?            @default("default-user")
+  stage                 Int                @default(1)
+  current_stage         PurchaseStage      @default(BUY_APPLICATION)
+  status                String             @default("in_progress")
+  offer_price           Float?
+  deposit_amount        Float?
+  desired_handover_date DateTime?
+  bank_name             String?
+  approval_date         DateTime?
+  loan_amount           Float?
+  interest_rate         Float?
+  loan_term             Int?
+  bank_id               String?
+  bank                  Bank?              @relation(fields: [bank_id], references: [id])
+  created_at            DateTime           @default(now())
+  updated_at            DateTime           @updatedAt
+  documents             PurchaseDocument[]
+  loan_approval         LoanApproval?
+
+  @@map("purchases")
+}
+
+model LoanApproval {
+  id             String   @id @default(uuid())
+  purchase_id    String   @unique
+  purchase       Purchase @relation(fields: [purchase_id], references: [id], onDelete: Cascade)
+  bank_name      String?
+  approval_date  DateTime?
+  loan_amount    Float?
+  interest_rate  Float?
+  loan_term      Int?
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  @@map("loan_approvals")
+}
+
+model PurchaseDocument {
+  id           String       @id @default(uuid())
+  purchase_id  String
+  purchase     Purchase     @relation(fields: [purchase_id], references: [id], onDelete: Cascade)
+  document_type DocumentType
+  file_url     String?
+  status       String       @default("PENDING")
+  uploaded_by  String?
+  created_at   DateTime     @default(now())
+  updated_at   DateTime     @updatedAt
+
+  @@map("purchase_documents")
+}
+
+model Bank {
+  id                  String   @id @default(uuid())
+  bank_name           String
+  branch_name         String?
+  contact_person      String?
+  contact_info        String?
+  interest_rate       Float?
+  loan_amount         Float?
+  loan_term           Int?
+  ltv_percent         Float?
+  loan_product_type   String?
+  review_speed        String?
+  review_difficulty   String?
+  memo                String?  @db.Text
+  status              String   @default("REGISTERED")
+  is_bookmarked       Boolean  @default(false)
+  created_at          DateTime @default(now())
+  updated_at          DateTime @updatedAt
+  bank_records        BankRecord[]
+  purchases           Purchase[]
+
+  @@map("banks")
+}
+
+model VasSimulation {
+  id              String         @id @default(uuid())
+  property_id     String
+  property        Property       @relation(fields: [property_id], references: [id])
+  simulation_type SimulationType
+  status          String         @default("OPEN")
+  created_by      String?
+  created_at      DateTime       @default(now())
+  updated_at      DateTime       @updatedAt
+
+  @@map("vas_simulations")
+}
+
+enum Platform {
+  RAKUMACHI
+  SUUMO
+  HOMES
+  INTERNAL
+}
+
+enum SimulationType {
+  FAST
+  FLOW
+}
+
+enum PurchaseStage {
+  BUY_APPLICATION   // 買付申込
+  SALES_CONTRACT    // 売買契約
+  LOAN_APPROVAL     // 融資本承認
+  SETTLEMENT        // 決済・引渡
+}
+
+enum DocumentType {
+  BUY_APPLICATION
+  SALE_CONTRACT
+  BROKERAGE_CONTRACT
+  IMPORTANT_EXPLANATION
+  PAYMENT_AGREEMENT
+  SETTLEMENT_STATEMENT
+}
+
+model BankRecord {
+  id                  String   @id @default(uuid())
+  bank_id             String?
+  bank                Bank?    @relation(fields: [bank_id], references: [id])
+  bank_name           String
+  branch_name         String?
+  
+  // Section 2 & 5 (Location info)
+  home_pref           String?
+  home_city           String?
+  corporate_pref      String?
+  corporate_city      String?
+  property_pref       String?
+  property_city       String?
+
+  // Section 3 (Staff Info)
+  branch_manager_name String?
+  person_in_charge    String?
+
+  // Section 4 (Loan Conditions)
+  loan_status         String?   // 融資OK, 融資NG, 判断待ち
+  approval_date       String?   // YYYY-MM
+  is_vas_brokerage    Boolean   @default(false)
+  structure           String?
+  building_date       String?   // YYYY-MM
+  property_price      Float?
+  loan_amount         Float?
+  interest_rate       Float?
+  loan_term           Int?
+  own_capital         Float?
+
+  // Section 6 (Attributes)
+  department          String?
+  title               String?
+
+  // Section 7 (Body)
+  body                String?   
+
+  created_at          DateTime  @default(now())
+  updated_at          DateTime  @updatedAt
+
+  @@map("bank_records")
+}
