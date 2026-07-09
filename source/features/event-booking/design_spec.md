@@ -785,3 +785,16 @@ After all screens are built:
 3. Style the connector: color `#7C3AED`, stroke 2px, arrowhead filled
 4. Add a text label near the connector midpoint
 5. Group each connector + label as `Flow / [action name]`
+
+---
+
+## 13. Figma Screen URLs
+
+> **Figma file:** `ES-Kitchen` · File key: `VKAAOyoSPvgoB3H2qdeeV3` · Page: **AI DESIGN (New member)**
+
+| Screen | Node ID | URL |
+|---|---|---|
+| Screen 1 — Event List | `24012:87271` | https://www.figma.com/design/VKAAOyoSPvgoB3H2qdeeV3/ES-Kitchen?node-id=24012-87271 |
+| Screen 2 — Event Detail | `24012:88096` | https://www.figma.com/design/VKAAOyoSPvgoB3H2qdeeV3/ES-Kitchen?node-id=24012-88096 |
+| Screen 3 — Checkout | `24012:88302` | https://www.figma.com/design/VKAAOyoSPvgoB3H2qdeeV3/ES-Kitchen?node-id=24012-88302 |
+| Screen 4 — Success Popup | `24012:88829` | https://www.figma.com/design/VKAAOyoSPvgoB3H2qdeeV3/ES-Kitchen?node-id=24012-88829 |

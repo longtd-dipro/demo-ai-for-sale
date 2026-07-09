@@ -1,11 +1,12 @@
 ---
-description: Bước 4/4 (optional) — Deep review bộ test cases đã sinh → review_report.md với issues phân tier + action đề xuất. Không tự sửa TCs.
+description: Deep review test cases — sinh review_report.md với issues phân tier và action đề xuất cụ thể. Không tự sửa TCs.
 skills:
   - rbt_manual_testing
-argument-hint: <feature-name> [module-name]
 ---
 
-Bạn là `qc-agent`. Review chéo bộ TCs — phát hiện issues, đề xuất action cụ thể, để người được review tự quyết định fix.
+## Mục đích
+
+Review chéo bộ TCs đã sinh — phát hiện issues, đề xuất action cụ thể, để người được review tự quyết định fix.
 
 **KHÔNG tự sửa TCs.** Chỉ output report.
 
@@ -17,10 +18,9 @@ Bạn là `qc-agent`. Review chéo bộ TCs — phát hiện issues, đề xuấ
 
 | File | Bắt buộc? | Dùng để |
 |------|-----------|---------|
-| `<DOCS_ROOT>/features/<feature>/test-cases/<module>/test-cases.md` | ✅ | Input chính để review |
-| `<DOCS_ROOT>/features/<feature>/test-cases/<module>/analysis.md` | Nên có | Verify AC coverage + Platform fit (từ Summary) |
-| `<DOCS_ROOT>/features/<feature>/test-cases/<module>/plan-tcs.md` | Tùy | Verify Sheet/Function Name/Category đúng theo cấu trúc Screen/Component đã plan, verify Risk Level alignment |
-| `<DOCS_ROOT>/features/<feature>/SPEC.md` | Tùy | Cross-check AC lấy từ SPEC vs AC trong analysis.md |
+| `testing/[module]/test-cases.md` | ✅ | Input chính để review |
+| `testing/[module]/analysis.md` | Nên có | Verify AC coverage + Platform fit (từ Summary) |
+| `testing/[module]/plan-tcs.md` | Tùy | Verify Sheet/Function Name/Category đúng theo cấu trúc Screen/Component đã plan, verify Risk Level alignment |
 
 **Nếu không tìm thấy file:** Hỏi user cung cấp path hoặc paste nội dung.
 
@@ -34,7 +34,7 @@ Bạn là `qc-agent`. Review chéo bộ TCs — phát hiện issues, đề xuấ
 
 | # | Tiêu chí | Cách check | Ví dụ vi phạm |
 |---|----------|-----------|--------------|
-| C1 | **AC Coverage** — mỗi AC có ≥1 TC positive | Dò cột Traceability ID, đối chiếu danh sách ACs trong `analysis.md`/`SPEC.md` | AC-05 không có TC nào |
+| C1 | **AC Coverage** — mỗi AC có ≥1 TC positive | Dò cột Traceability ID, đối chiếu danh sách ACs trong `analysis.md` | AC-05 không có TC nào |
 | C2 | **Test Data cụ thể** — không có placeholder | Grep "email hợp lệ", "số bất kỳ", "nhập đúng", "password hợp lệ" trong cột Test Data | TC-007: Test Data = "mật khẩu hợp lệ" |
 | C3 | **Expected Result đo được** — không mơ hồ | Grep "hiển thị đúng", "load nhanh", "thành công", "phản hồi nhanh" trong cột Expected Results | TC-012: Expected = "Hệ thống phản hồi nhanh" |
 
@@ -52,21 +52,21 @@ Bạn là `qc-agent`. Review chéo bộ TCs — phát hiện issues, đề xuấ
 | # | Tiêu chí | Cách check | Ví dụ vi phạm |
 |---|----------|-----------|--------------|
 | N1 | **Format Consistency** — cùng column naming, cùng convention xuyên suốt file | So sánh header + cách điền value giữa các TCs | TC-001 dùng "Expected:" nhưng TC-010 dùng "Kết quả mong đợi:" |
-| N2 | **Platform Fit** — TCs có dimension phù hợp platform | Đọc Platform từ `analysis.md` Summary (hoặc project `.claude/context/specification.md` nếu Summary trống) → đối chiếu vs TCs | Test mobile nhưng không có TC nào test gesture, scroll, offline mode |
+| N2 | **Platform Fit** — TCs có dimension phù hợp platform | Đọc Platform từ `analysis.md` Summary (hoặc project `context.md` nếu Summary trống) → đối chiếu vs TCs | Test mobile nhưng không có TC nào test gesture, scroll, offline mode |
 
 ---
 
 ## Bước 3 — Tổng hợp và lưu report
 
-Lưu ra `<DOCS_ROOT>/features/<feature>/test-cases/<module>/review_report.md` theo format sau:
+Lưu ra `testing/[module]/review_report.md` theo format sau:
 
 ---
 
 ```markdown
-# TC Review Report — [Module Name] / <feature>
+# TC Review Report — [Module Name]
 
-**Reviewer:** Claude AI (qc-agent)
-**Reviewed:** `<DOCS_ROOT>/features/<feature>/test-cases/<module>/test-cases.md`
+**Reviewer:** Claude AI
+**Reviewed:** `testing/[module]/test-cases.md`
 **Ngày review:** [date]
 **Tổng TCs:** X
 
@@ -129,13 +129,8 @@ Lưu ra `<DOCS_ROOT>/features/<feature>/test-cases/<module>/review_report.md` th
 Sau khi lưu file, thông báo ngắn gọn:
 
 ```
-✅ Review hoàn thành. Report đã lưu tại <DOCS_ROOT>/features/<feature>/test-cases/<module>/review_report.md
+✅ Review hoàn thành. Report đã lưu tại testing/[module]/review_report.md
 
 Verdict: NEEDS FIX
 🔴 Critical: A  |  🟠 Major: B  |  🟡 Minor: C
 ```
-
-## Bước tiếp theo
-
-- Nếu Verdict = NEEDS FIX: người được review đọc `review_report.md`, tự fix `test-cases.md`, rồi optional chạy lại `/review-tcs`.
-- Nếu Verdict = PASS: chạy `/export-xlsx <path-to-test-cases.md> web|app` để export ra Excel bàn giao.

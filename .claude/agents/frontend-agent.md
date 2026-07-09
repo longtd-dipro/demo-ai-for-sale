@@ -172,3 +172,44 @@ Memory Update Gate:
 Bước tiếp theo:
 → "Hãy là QA, verify task này: <đường dẫn task-x-y.md>"
 ```
+
+---
+
+## Project Override — Event Booking (vas-user)
+
+Khi user yêu cầu "implement event-booking" / "implement 4 screens event-booking" / "làm 4 màn event-booking" cho `vas-user`, áp dụng:
+
+**Input đọc bắt buộc (theo thứ tự):**
+
+1. `source/features/event-booking/vas-user/en/tasks/task-1-event-list.md`
+2. `source/features/event-booking/vas-user/en/tasks/task-2-event-detail.md`
+3. `source/features/event-booking/vas-user/en/tasks/task-3-checkout.md`
+4. `source/features/event-booking/vas-user/en/tasks/task-4-success-popup.md`
+5. `.claude/rules/design_rule.md`
+
+**Figma fileKey `VKAAOyoSPvgoB3H2qdeeV3`** — mỗi screen chạy `get_screenshot` → `get_design_context`:
+
+| Screen | Node ID |
+|---|---|
+| Event List | `24012:87271` |
+| Event Detail | `24012:88096` |
+| Checkout | `24012:88302` |
+| Success Popup | `24012:88829` |
+
+**Design system:**
+
+- Primary: `#8770FF`
+- CTA gradient: `linear-gradient(137.55deg, #8770FF 6.17%, #A770FF 48.25%, #FF7EDA 93.83%)`
+- CTA shadow: `0 8px 13px rgba(135,112,255,0.4)`
+- CTA radius: `14px`
+
+**Implement scope:** `repositories/vas-user/app/events/**` và `repositories/vas-user/components/**` theo App Router. Verify mỗi route trả 200 sau khi finish.
+
+**Output final — bảng URL:**
+
+| Screen | Route |
+|---|---|
+| Event List | http://localhost:3000/events |
+| Event Detail | http://localhost:3000/events/event-004 |
+| Checkout | http://localhost:3000/events/checkout |
+| Success | http://localhost:3000/events/complete |

@@ -257,3 +257,44 @@ Kiểm tra SPEC.md `## Screens` cột Figma Link:
 → Khi cả DESIGN.md + Figma URLs đã xong:
    "Hãy là Tech Lead Tasks, phân rã DESIGN thành tasks cho feature: <đường dẫn feature folder>"
 ```
+
+---
+
+## Project Override — Event Booking (vas-user)
+
+> Các rule dưới đây ghi đè cấu trúc DESIGN.md mặc định ở trên khi làm việc với feature `event-booking` repo `vas-user`.
+
+### Figma reading (bắt buộc theo thứ tự)
+
+Với mỗi screen: `get_screenshot` → `get_design_context` → `download_assets` (lưu SVG vào `repositories/vas-user/public/icons/event-booking/`)
+
+### Cấu trúc DESIGN.md
+
+> KHÔNG có section "Overview of Changes" / "Tổng quan thay đổi". Coi như thiết kế mới hoàn toàn (greenfield) dù code đã tồn tại.
+
+```
+1. Overview
+2. User Flow  — HTML+CSS div flexbox (KHÔNG dùng Mermaid)
+               4 screen box nằm ngang, mũi tên giữa
+               Screen 1–3: border #7c3aed, bg #f5f3ff
+               Screen 4:   border #2da44e, bg #edfdf0
+3. Data Model — TypeScript interfaces + mock data shape
+4. Component Tree — đường dẫn file + props mỗi screen
+5. Screen Specs — layout, màu, spacing từng màn hình (từ Figma)
+6. Design Tokens
+7. Business Rules
+8. API Catalog — bảng tổng hợp + chi tiết mỗi endpoint:
+                 params · request body (TS) · response 200/error · example JSON
+```
+
+### Task format
+
+Mỗi task: estimate giờ · danh sách file · bước API + UI gộp chung (không tách phase) · Figma node-id · AC checklist từ SPEC.md
+
+### Output — 3 ngôn ngữ tuần tự
+
+```
+source/features/event-booking/vas-user/ja/  →  DESIGN.md + tasks/task-1~4.md  (Japanese)
+source/features/event-booking/vas-user/en/  →  DESIGN.md + tasks/task-1~4.md  (English)
+source/features/event-booking/vas-user/vi/  →  DESIGN.md + tasks/task-1~4.md  (Vietnamese)
+```

@@ -1,127 +1,123 @@
-# Test Plan — Event Booking Feature
+# Plan TCs — Event Booking
 
-**Feature:** event-booking
-**QC:** AI QC Manual Tester
-**Date:** 2026-07-08
-**Phase:** 1 (Frontend + Mock Data)
-
----
-
-## 1. Test Objectives
-
-1. Verify tất cả 57 Acceptance Criteria từ SPEC.md
-2. Verify UI display khớp với Figma design (4 screens)
-3. Verify happy path end-to-end hoàn chỉnh
-4. Verify boundary values cho quantity selector
-5. Verify sub-flows (group booking, hero CTA)
+**Feature:** event-booking · **Module:** event-booking
+**Input:** `analysis.md`
+**Platform:** Web
+**Est. TC count:** ~100 TC
 
 ---
 
-## 2. Test Types & Distribution
+## Screen 1 — Event List (`/events`)
 
-| Type | Count | Priority |
-|---|---|---|
-| Functional — Navigation & Flow | 8 TCs | 🔴 High |
-| Functional — Form & Interaction | 10 TCs | 🔴 High |
-| UI Verification — Layout & Color | 9 TCs | 🟡 Medium |
-| Boundary Value | 4 TCs | 🔴 High |
-| End-to-End Happy Path | 3 TCs | 🔴 High |
-| Edge Cases | 4 TCs | 🟡 Medium |
-| **Total** | **38 TCs** | |
+**UI chung:** Navbar (dark) → Hero Banner (gradient) → Tab bar → 2-column body (left sidebar filter · right card grid) → Pagination.
 
----
+| # | Component | Type | Risk Level | Technique Flag | Ghi chú phụ thuộc |
+|---|---|---|---|---|---|
+| 1.1 | Hero Banner | Section A — Display | Medium | — | CTA nav depends on featured event `id` |
+| 1.2 | Tab Navigation | Section B — Interaction | Low | State Transition | — |
+| 1.3 | Category Filter (checkboxes) | Section B — Interaction | High | Decision Table (5 cats × on/off) | Drives card grid visibility |
+| 1.4 | Event Card | Section A — Display | High | — | 3 conditional badges (group / online / featured) |
+| 1.5 | Pagination | Section B — Interaction | Low | Boundary (page 1 / N / N+1) | — |
 
-## 3. Priority Matrix
-
-| Priority | Criteria | TCs |
-|---|---|---|
-| 🔴 P1 — Must Test | Core flows, business rules, E2E | TC-01〜TC-15, TC-30〜TC-33 |
-| 🟡 P2 — Should Test | UI verification, sub-flows, edge cases | TC-16〜TC-29 |
-| 🟢 P3 — Nice to Test | Phase 2 deferred items (mock only) | TC-34〜TC-38 |
+**Est.:** ~25 TC (1 UI overview + 5 components × ~5 TC each)
 
 ---
 
-## 4. Test Modules & Coverage
+## Screen 2 — Event Detail (`/events/:id`)
 
-### Module 1: Event List Screen
-| TC Range | Coverage |
-|---|---|
-| TC-01〜TC-03 | Page load, card display, badges |
-| TC-04〜TC-05 | Category filter, tab navigation |
-| TC-06 | Hero banner + CTA navigation |
-| TC-07 | Pagination display |
+**UI chung:** Top nav (back + cart) → 2-column body (left: header + instructor + curriculum + accordion · right: sticky sidebar).
 
-### Module 2: Event Detail Screen
-| TC Range | Coverage |
-|---|---|
-| TC-08〜TC-10 | Event info display, instructor, curriculum |
-| TC-11 | Notes accordion collapsed state |
-| TC-12〜TC-13 | Booking sidebar tabs, price display |
-| TC-14 | Back navigation |
+| # | Component | Type | Risk Level | Technique Flag | Ghi chú phụ thuộc |
+|---|---|---|---|---|---|
+| 2.1 | Top Nav (back link + cart icon) | Section A — Display | Low | — | — |
+| 2.2 | Event Header (badge + title + meta row) | Section A — Display | Medium | — | — |
+| 2.3 | Instructor Section | Section A — Display | Low | — | — |
+| 2.4 | Curriculum Timeline | Section A — Display | Low | — | — |
+| 2.5 | Notice Accordion | Section B — Interaction | Low | State Transition (collapsed / expanded) | — |
+| 2.6 | Sidebar Tabs (individual / group) | Section B — Interaction | Medium | State Transition | Drives sidebar content |
+| 2.7 | Registration Type Dropdown | Section C — Form Input | Low | — | — |
+| 2.8 | Quantity Selector (− / +) | Section C — Form Input | High | Boundary Tier (0/1/2/49/50/51) | Drives price update |
+| 2.9 | Primary CTA "今すぐ予約する" | Section B — Interaction | High | — | Nav to `/events/checkout` |
+| 2.10 | Secondary CTA "カートに追加" | Section B — Interaction | Low | — | — |
 
-### Module 3: Checkout Screen
-| TC Range | Coverage |
-|---|---|
-| TC-15〜TC-16 | Page structure, step indicator |
-| TC-17〜TC-18 | Login info section, payment timing |
-| TC-19〜TC-20 | Quantity boundary (min/max) |
-| TC-21〜TC-22 | Participant form, dynamic row add |
-| TC-23〜TC-24 | Seat section, hall map display |
-| TC-25〜TC-26 | Payment method tabs, card form |
-| TC-27〜TC-28 | Order summary sticky, total display |
-| TC-29 | Discount code field display |
-
-### Module 4: Success Popup
-| TC Range | Coverage |
-|---|---|
-| TC-30〜TC-31 | Popup display, message content |
-| TC-32 | Return to list navigation |
-
-### Module 5: End-to-End Flows
-| TC Range | Coverage |
-|---|---|
-| TC-33 | Happy path individual booking |
-| TC-34 | Group booking sub-flow |
-| TC-35 | Hero CTA sub-flow |
-
-### Module 6: UI Verification (Figma)
-| TC Range | Coverage |
-|---|---|
-| TC-36 | Color theme purple `#7C3AED` consistency |
-| TC-37 | Navbar, hero gradient UI |
-| TC-38 | Card thumbnail gradients per category |
+**Est.:** ~30 TC (1 UI overview + 10 components × ~3 TC each)
 
 ---
 
-## 5. Test Environment
+## Screen 3 — Checkout (`/events/checkout`)
 
-| Item | Value |
+**UI chung:** Header (CHECKOUT + icons) → Step indicator → Left main (① login info + ② payment radio + participant form + ③ seat picker + discount code) → Right sticky (summary + confirm CTA).
+
+| # | Component | Type | Risk Level | Technique Flag | Ghi chú phụ thuộc |
+|---|---|---|---|---|---|
+| 3.1 | Header (CHECKOUT + back + icons) | Section A — Display | Low | — | — |
+| 3.2 | Step Indicator | Section A — Display | Low | — | — |
+| 3.3 | Login Info Card | Section A — Display | Low | — | — |
+| 3.4 | Payment Timing Radio | Section C — Form Input | Medium | State Transition | Radio group (BR-05) |
+| 3.5 | Participant — Name field | Section C — Form Input | Medium | Field-Level (Text) | Optional (AMB-05) |
+| 3.6 | Participant — Email field | Section C — Form Input | Medium | Field-Level (Email) | Optional |
+| 3.7 | Participant — Phone field | Section C — Form Input | Medium | Field-Level (Phone) | Optional |
+| 3.8 | Participant — Company field | Section C — Form Input | Low | Field-Level (Text) | Optional |
+| 3.9 | Participant — Role field | Section C — Form Input | Low | Field-Level (Text) | Optional |
+| 3.10 | "+ 参加者を追加" Button | Section B — Interaction | Low | — | Appends form row (BR-10) |
+| 3.11 | Discount Code Input | Section C — Form Input | Low | — | No validation (AMB-03) |
+| 3.12 | Seat Picker | Section A — Display | Low | — | Optional (AMB-06) |
+| 3.13 | Order Summary (sticky) | Section A — Display | High | — | Depends on quantity + discount |
+| 3.14 | Confirm CTA "注文を確定する" | Section B — Interaction | High | — | Triggers success popup (BR-08) |
+
+**Est.:** ~35 TC (1 UI overview + 5 form fields × ~5 TC + others × ~2 TC)
+
+---
+
+## Screen 4 — Success Popup (overlay / `/events/complete`)
+
+**UI chung:** Modal 480×~400 white card with gradient top strip · check circle · title · subtitle · event tag box · gradient CTA button.
+
+| # | Component | Type | Risk Level | Technique Flag | Ghi chú phụ thuộc |
+|---|---|---|---|---|---|
+| 4.1 | Modal Container | Section A — Display | Low | — | — |
+| 4.2 | Check Circle Icon | Section A — Display | Low | — | — |
+| 4.3 | Title & Subtitle | Section A — Display | Low | — | — |
+| 4.4 | Event Tag Box | Section A — Display | Low | — | Depends on selectedEvent + quantity |
+| 4.5 | "一覧に戻る" CTA | Section B — Interaction | High | — | Nav + resetBooking (AMB-04) |
+
+**Est.:** ~10 TC (1 UI overview + 5 components × ~2 TC each)
+
+---
+
+## Test Data (concrete, from mock + Figma)
+
+| Field | Value |
 |---|---|
-| Application | Next.js 16 / React 19 — `repositories/vas-user` |
-| Data | Mock data (Phase 1) |
-| Browser | Chrome latest (primary) |
-| Viewport | 1440px desktop |
-| Auth | Pre-logged in state (山田 太郎) |
+| Event ID (happy) | `event-001` (`上場者向け投資戦略セミナー`, ¥80,000) |
+| Event ID (demo route) | `event-004` (`ハイブリッド不動産投資カンファレンス 2026`, ¥120,000) |
+| Category (filter) | `投資` |
+| Multi-category | `投資` + `マーケティング` |
+| Quantity (BR-01) | min=1, max=50 |
+| Quantity boundary set | 0 / 1 / 2 / 49 / 50 / 51 |
+| Participant name | `山田 太郎` |
+| Email valid | `yamada.taro@vas-japan.co.jp` |
+| Email invalid | `no-at-sign` · `missing@` · `@nodomain` · `two@@ats` |
+| Phone valid | `090-1234-5678` |
+| Phone invalid | `abc-defg-hijk` · `123` (too short) · `090123456789012345` (too long) |
+| Company | `VAS Japan株式会社` |
+| Role | `事業開発部長` |
+| Discount code | `SUMMER2026` |
+| XSS payload | `<script>alert(1)</script>` |
+| SQL injection payload | `' OR 1=1--` |
 
 ---
 
-## 6. Entry / Exit Criteria
+## Priority Distribution (rough)
 
-**Entry:**
-- [ ] Frontend app running (`npm run dev`)
-- [ ] Mock data loaded
-- [ ] SPEC.md và Figma design available
-
-**Exit:**
-- [ ] Tất cả P1 TCs executed
-- [ ] 0 P1 bugs open (hoặc workaround documented)
-- [ ] Test execution report complete
+| Priority | Count |
+|---|---|
+| P0 | ~20 (main happy path + boundary + gradient CTA) |
+| P1 | ~55 (visual states, field validation, interaction) |
+| P2 | ~25 (decorative, minor visual) |
 
 ---
 
-## 7. Out of Scope Reminder
+## Next Step
 
-- ❌ Real payment processing
-- ❌ Backend API calls
-- ❌ Email confirmation actual send
-- ❌ Mobile viewport (Phase 2)
+→ `/test/gen-tcs source/features/event-booking/test-cases/plan-tcs.md`

@@ -1,0 +1,173 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/node_modules/.bin/playwright",
+      "test",
+      "e2e/99-full-happy-flow.spec.ts",
+      "--headed"
+    ],
+    "configFile": "/Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/playwright.config.ts",
+    "rootDir": "/Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/e2e/reports/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "e2e/reports/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "e2e/reports/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "99-full-happy-flow.spec.ts",
+      "file": "99-full-happy-flow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-30: Full happy path — list → detail → checkout → popup → list (all via click)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 31592,
+                  "error": {
+                    "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+                    "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n    at /Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/e2e/99-full-happy-flow.spec.ts:50:14",
+                    "location": {
+                      "file": "/Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/e2e/99-full-happy-flow.spec.ts",
+                      "column": 14,
+                      "line": 50
+                    },
+                    "snippet": "  48 |   await page.waitForTimeout(500)\n  49 |   await bookNowBtn.click({ force: true })\n> 50 |   await page.waitForURL(/\\/checkout/, { timeout: 15000 })\n     |              ^\n  51 |\n  52 |   // ── Screen 3: Checkout (/checkout) ──────────────────────────\n  53 |   await page.waitForLoadState('load')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/e2e/99-full-happy-flow.spec.ts",
+                        "column": 14,
+                        "line": 50
+                      },
+                      "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n  48 |   await page.waitForTimeout(500)\n  49 |   await bookNowBtn.click({ force: true })\n> 50 |   await page.waitForURL(/\\/checkout/, { timeout: 15000 })\n     |              ^\n  51 |\n  52 |   // ── Screen 3: Checkout (/checkout) ──────────────────────────\n  53 |   await page.waitForLoadState('load')\n    at /Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/e2e/99-full-happy-flow.spec.ts:50:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-07-08T08:32:02.635Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/e2e/reports/artifacts/99-full-happy-flow-TC-30-F-7329d-popup-→-list-all-via-click--chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/e2e/reports/artifacts/99-full-happy-flow-TC-30-F-7329d-popup-→-list-all-via-click--chromium/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/e2e/reports/artifacts/99-full-happy-flow-TC-30-F-7329d-popup-→-list-all-via-click--chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/e2e/reports/artifacts/99-full-happy-flow-TC-30-F-7329d-popup-→-list-all-via-click--chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/longtd/Desktop/WORK/AI_AGENTS/AI_DEMO_VIDEO_2/repositories/vas-user/e2e/99-full-happy-flow.spec.ts",
+                    "column": 14,
+                    "line": 50
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f2f8a803c86401be0385-c6e292393c77fceb651b",
+          "file": "99-full-happy-flow.spec.ts",
+          "line": 14,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-08T08:32:02.428Z",
+    "duration": 33342.181000000004,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

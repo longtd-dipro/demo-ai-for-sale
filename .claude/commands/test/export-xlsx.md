@@ -1,9 +1,8 @@
 ---
-description: Export markdown artifact (test-cases.md / analysis.md / plan-tcs.md / review_report.md) ra file .xlsx. test-cases.md dùng template thật (Web/App, giữ dropdown); các artifact khác mỗi ## section thành 1 sheet, table format chuẩn, <br> thành newline thật. Dùng sau khi review xong artifact.
-argument-hint: <path-to-md-file> [web|app]
+description: Export markdown artifact ra file .xlsx. test-cases.md dùng template thật (Web/App, giữ dropdown); các artifact khác (analysis.md, plan-tcs.md...) mỗi ## section thành 1 sheet, table format chuẩn, <br> thành newline thật. Dùng sau khi review xong artifact.
 ---
 
-Bạn là `qc-agent`. Export file `.md` ra `.xlsx` ready import Google Sheets / bàn giao client.
+Export file `.md` ra `.xlsx` ready import Google Sheets.
 
 ## Cách dùng
 
@@ -11,16 +10,14 @@ Bạn là `qc-agent`. Export file `.md` ra `.xlsx` ready import Google Sheets / 
 /export-xlsx <đường dẫn file .md> [web|app]
 ```
 
-Tham số `web`/`app` **chỉ cần khi export `test-cases.md`** (để chọn đúng template Web hoặc App).
-Các artifact khác (`analysis.md`, `plan-tcs.md`, `review_report.md`...) không cần và không dùng tham số này.
+Tham số `web`/`app` **chỉ cần khi export `test-cases.md`** (để chọn đúng template).
+Các artifact khác (`analysis.md`, `plan-tcs.md`...) không cần và không dùng tham số này.
 
 Ví dụ:
-
 ```
-/export-xlsx <DOCS_ROOT>/features/login/test-cases/auth/test-cases.md web
-/export-xlsx <DOCS_ROOT>/features/order/test-cases/checkout/test-cases.md app
-/export-xlsx <DOCS_ROOT>/features/login/test-cases/auth/analysis.md
-/export-xlsx <DOCS_ROOT>/features/login/test-cases/auth/review_report.md
+/export-xlsx testing/login/test-cases.md web
+/export-xlsx testing/login/test-cases.md app
+/export-xlsx testing/login/analysis.md
 ```
 
 ## Thực thi
@@ -28,17 +25,15 @@ Ví dụ:
 1. Xác định đường dẫn file `.md` từ input của user (tuyệt đối hoặc tương đối từ root project)
 2. Kiểm tra file tồn tại
 3. **Nếu file là `test-cases.md` và user chưa chỉ định `web`/`app` trong prompt** → hỏi user: "Xuất theo template Web hay App?" trước khi chạy script. Không đoán.
-4. Chạy script (dùng Python với `openpyxl` — tự setup venv nếu chưa có):
+4. Chạy script:
 
 ```bash
-# test-cases.md (cần platform web hoặc app)
-python3 .claude/scripts/md_to_xlsx.py <file_path> <web|app>
+# test-cases.md
+/Users/dipro/.venvs/qa-tools/bin/python3 .claude/scripts/md_to_xlsx.py <file_path> <web|app>
 
-# artifact khác (analysis, plan, review)
-python3 .claude/scripts/md_to_xlsx.py <file_path>
+# artifact khác
+/Users/dipro/.venvs/qa-tools/bin/python3 .claude/scripts/md_to_xlsx.py <file_path>
 ```
-
-> Nếu môi trường user đã config sẵn venv riêng (VD `/Users/dipro/.venvs/qa-tools/bin/python3`), dùng đúng venv đó để đảm bảo `openpyxl` đã cài.
 
 5. Báo kết quả: đường dẫn file `.xlsx` vừa tạo (cùng thư mục với file `.md` input)
 
@@ -68,9 +63,4 @@ python3 .claude/scripts/md_to_xlsx.py <file_path>
 ## Lưu ý
 
 - File `.xlsx` ghi đè nếu đã tồn tại cùng tên
-- Nếu script báo lỗi `ModuleNotFoundError: openpyxl`, chạy:
-  ```
-  python3 -m venv ~/.venvs/qa-tools && ~/.venvs/qa-tools/bin/pip install openpyxl
-  ```
-  Rồi chạy lại script với `~/.venvs/qa-tools/bin/python3`.
-- Template thật nằm ở `template/[Tên dự án]_[Tên module]_Testcase_ForWeb_V3.0.xlsx` và `template/[Tên dự án]_[Tên module]_Testcase_ForApp_V3.0.xlsx` — dùng chung 1 lần cho cả dự án, không tự sửa.
+- Nếu script báo lỗi `ModuleNotFoundError: openpyxl`, chạy: `python3 -m venv /Users/dipro/.venvs/qa-tools && /Users/dipro/.venvs/qa-tools/bin/pip install openpyxl`

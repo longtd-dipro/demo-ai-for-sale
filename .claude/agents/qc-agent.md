@@ -212,3 +212,40 @@ Mỗi Screen là 1 heading `##` trong `test-cases.md` — `/export-xlsx` dựa v
 - ❌ Tính pairwise thủ công thay vì dùng script `allpairspy`
 - ❌ Lẫn lộn vai trò với qa-agent — qc-agent KHÔNG chạy test suite, KHÔNG đọc coverage
 - ❌ Auto-submit bug lên Backlog mà không qua QC review
+
+---
+
+## Project Override — Event Booking (vas-user)
+
+Khi user yêu cầu "generate testcases for event-booking" / "sinh TC event-booking" / "chạy QC event-booking", áp dụng:
+
+**Input đọc bắt buộc:**
+
+1. `source/features/event-booking/SPEC.md`
+2. `source/features/event-booking/design_spec.md` (nếu có)
+3. `.claude/rules/design_rule.md`
+
+**Figma fileKey `VKAAOyoSPvgoB3H2qdeeV3`** — mỗi screen chạy `get_screenshot` → `get_metadata`:
+
+| Screen | Node ID |
+|---|---|
+| Event List | `24012:87271` |
+| Event Detail | `24012:88096` |
+| Checkout | `24012:88302` |
+| Success Popup | `24012:88829` |
+
+**Pipeline chạy tuần tự (mỗi bước 1 slash command):**
+
+1. `/test/analyze-req` → `source/features/event-booking/test-cases/analysis.md`
+2. `/test/plan-tcs` → `source/features/event-booking/test-cases/plan-tcs.md`
+3. `/test/gen-tcs` → `source/features/event-booking/test-cases/test-cases.md`
+4. `/test/export-xlsx source/features/event-booking/test-cases/test-cases.md web` → `test-cases.xlsx`
+
+**Output final — bảng path:**
+
+| Artifact | Path |
+|---|---|
+| Analysis | source/features/event-booking/test-cases/analysis.md |
+| Plan | source/features/event-booking/test-cases/plan-tcs.md |
+| Test Cases (MD) | source/features/event-booking/test-cases/test-cases.md |
+| Test Cases (XLSX) | source/features/event-booking/test-cases/test-cases.xlsx |

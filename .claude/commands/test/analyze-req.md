@@ -1,73 +1,65 @@
 ---
-description: Bước 1/4 — Phân tích requirements/SPEC.md → phát hiện điểm mờ (Q&A) → mapping REQ→AC → Screen Inventory. Output là analysis.md dùng cho /plan-tcs. Nếu đã có SPEC.md từ BA, bỏ qua bước AC generation.
+description: Bước 1/3 — Phân tích requirements: summary → phát hiện điểm mờ (Q&A) → mapping REQ→AC → Screen Inventory (nếu có design). Output là analysis.md dùng cho /plan-tcs.
 skills:
   - rbt_manual_testing
   - requirements_analyzer
-argument-hint: <feature-name> [module-name]
 ---
 
-Bạn là `qc-agent`. Thực hiện **Section 2: Requirement Analysis** từ skill `rbt_manual_testing`.
-
-## Input
-
-- **BMAD flow (thường):** `<DOCS_ROOT>/features/<feature>/SPEC.md` (do BA tạo)
-- **Standalone (labo/maintain):** requirements doc link user cung cấp (Google Drive / Docs / Figma / .md / Backlog ticket)
-- **Design input** (optional): Figma URL trong SPEC.md ## Screens, hoặc screenshot user paste
+Thực hiện **Section 2: Requirement Analysis** từ skill `rbt_manual_testing`.
 
 ## Hướng dẫn
 
-1. **Đọc SPEC.md** (nếu có) hoặc requirements doc user cung cấp.
-   - Nếu SPEC.md **đã có AC section** đầy đủ (BA đã confirm) → **skip mapping REQ→AC**, chỉ chạy phần phát hiện Ambiguities + Screen Inventory
-   - Nếu chưa có AC / SPEC mơ hồ → chạy full pipeline analyze
+1. Đọc requirements doc — project context đã được auto-load qua CLAUDE.md
 
 2. **Requirements Summary** — hiển thị inline, chờ user xác nhận trước khi tiếp tục:
-   - Tên feature / module
+   - Tên tính năng / module
    - Mục đích nghiệp vụ (1-2 câu)
-   - Actor chính (đối chiếu với `AGENTS.md` bảng Actors nếu có)
-   - Các luồng chính trong SPEC (liệt kê sơ)
-   - Scope boundary (màn hình / flows in-scope; out-of-scope nếu SPEC nói rõ)
-   - Dependencies: scan `<DOCS_ROOT>/features/` → list features/modules đã có `analysis.md` có thể bị ảnh hưởng
+   - Actor chính
+   - Các luồng chính trong spec (liệt kê sơ — preview cho Q&A)
+   - Scope boundary (màn hình / flows được mô tả; out-of-scope nếu spec nói rõ)
+   - Dependencies: scan thư mục `testing/` → list modules đã có `analysis.md` có thể bị ảnh hưởng
 
    > *"Summary trên có chính xác không? Có điểm nào cần điều chỉnh trước khi tôi phân tích?"*
 
-3. Nếu có Figma URL trong SPEC.md ## Screens hoặc user paste: đọc design → cross-check với SPEC theo `## Design Integration` trong skill `requirements_analyzer` → bổ sung AMB items cho inconsistencies. Đồng thời **lưu danh sách frame/screen đã confirm** vào section Screen Inventory — để `/plan-tcs` dùng trực tiếp.
+3. Nếu có design input: đọc design → cross-check với spec theo `## Design Integration` trong skill `requirements_analyzer` → bổ sung AMB items cho inconsistencies phát hiện được. Đồng thời **lưu lại danh sách frame/screen đã confirm** vào section Screen Inventory (xem Output bên dưới) — để `/plan-tcs` dùng trực tiếp, không phải đọc lại Figma hay đoán cấu trúc screen từ text.
 
-4. Thực hiện **song song** 2 việc (skip A nếu SPEC.md đã có AC đầy đủ):
-   - **A — Mapping REQ → AC:** Map từng requirement thành AC có thể kiểm chứng (chỉ khi SPEC chưa có)
-   - **B — Phát hiện Ambiguities:** Sinh danh sách AMB-XX với Reference, Screen, Question + Assumption/Đề xuất, Impact, Severity
+4. Thực hiện **song song** 2 việc:
+   - **A — Phát hiện Ambiguities:** Sinh danh sách câu hỏi AMB-XX với Reference, Screen, Question + Assumption/Đề xuất, Impact, Severity
+   - **B — Mapping REQ → AC:** Map từng requirement thành AC có thể kiểm chứng
 
 5. Đánh dấu AC nào cần clarify từ Q&A (Status: TBD - To Be Decided)
-6. Nếu có design input đã cross-check ở bước 3: tổng hợp Screen Inventory (frame/screen đã confirm)
-7. Lưu output ra `<DOCS_ROOT>/features/<feature>/test-cases/<module>/analysis.md`
+6. Nếu có design input đã cross-check ở bước 3: tổng hợp Screen Inventory (frame/screen đã confirm) vào section riêng
+7. Lưu output ra `testing/[module]/analysis.md`
+
+## Input cần thiết
+
+- Requirements doc (link Google Drive / Docs / Figma / file .md / mô tả trực tiếp)
+- Design input: Figma link / screenshot / PDF export design *(optional — nếu có, AI sẽ cross-check spec vs design)*
 
 ## Output
 
-`<DOCS_ROOT>/features/<feature>/test-cases/<module>/analysis.md`
+`testing/[module]/analysis.md`
 
 ```markdown
-# Requirements Analysis: [Module Name] — <feature>
+# Requirements Analysis: [Module Name]
 
 ## Summary
-**Feature:** [feature-name]
 **Module:** [tên module]
 **Mục đích:** [1-2 câu mô tả nghiệp vụ]
-**Actors liên quan:** [actors tương tác — đối chiếu AGENTS.md]
-**Platform:** [Web / Mobile / API — ghi nếu khác project default]
+**Actors liên quan:** [actors tương tác với module này]
+**Platform:** [ghi nếu khác project default — để trống nếu giống]
 **Luồng trong scope:** [list flows được mô tả]
-**Out of scope:** [nếu SPEC nói rõ]
-**Dependencies:** [features/modules liên quan trong <DOCS_ROOT>/features/]
-**Source:** SPEC.md → `<DOCS_ROOT>/features/<feature>/SPEC.md` (hoặc doc user cung cấp)
+**Out of scope:** [nếu spec nói rõ]
+**Dependencies:** [modules liên quan trong testing/]
 
 ## Q&A — Ambiguities
 | ID | Reference | Screen | Question (VN) + Assumption/Đề xuất | Impact | Severity | Status |
 |----|-----------|--------|--------------------------------------|--------|----------|--------|
-| AMB-01 | REQ-XX / SPEC ## AC-01 | [tên màn hình / Screen Code] | ... Đề xuất: ... | ... | High / Medium / Low | TBD |
+| AMB-01 | REQ-XX | [tên màn hình] | ... Đề xuất: ... | ... | High / Medium / Low | TBD |
 
 > **TBD** = chưa được PM/BA confirm | **Answered** = đã có câu trả lời (sửa tay `analysis.md` để update sau khi PM/BA trả lời)
 
 ## Acceptance Criteria
-> Nếu SPEC.md đã có AC section confirmed → copy paste vào đây làm reference, **không tự sinh AC mới**.
-
 | REQ ID | AC ID | AC Content | Status |
 |--------|-------|-----------|--------|
 | REQ-01 | AC-01 | ... | Confirmed / Assumed / TBD |
@@ -75,16 +67,16 @@ Bạn là `qc-agent`. Thực hiện **Section 2: Requirement Analysis** từ ski
 ## Screen Inventory
 *(chỉ có nếu đã cross-check với design — Figma/screenshot/PDF)*
 
-| Screen Code | Screen/Frame Name | Nguồn (Figma frame name / SPEC section) | Ghi chú |
-|---|---|---|---|
-| [E01-S01] | [Tên screen] | [Frame name trong Figma] | ... |
+| Screen/Frame | Nguồn (Figma frame name) | Ghi chú |
+|---|---|---|
+| [Tên screen] | [Frame name trong Figma] | ... |
 
 ## History
-- v1 ([ngày]): /analyze-req — khởi tạo từ [source]
+- v1 ([ngày]): /analyze-req — khởi tạo
 ```
 
-> AC **Status TBD** = AC phụ thuộc Q&A chưa được PM/BA trả lời — `/gen-tcs` sẽ cảnh báo khi gặp AC này.
+> AC **Status TBD** = AC phụ thuộc vào Q&A chưa được PM/BA trả lời — `/gen-tcs` sẽ cảnh báo khi gặp AC này.
 
 ## Bước tiếp theo
 
-Sau khi có `analysis.md`, chạy `/plan-tcs <feature> <module>` để lên TC Implementation Plan (bắt buộc trước `/gen-tcs`).
+Sau khi có `analysis.md`, chạy `/plan-tcs` để lên TC Implementation Plan (bắt buộc trước `/gen-tcs`).
