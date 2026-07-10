@@ -1,26 +1,29 @@
-# Test Cases: Event Booking (List + Detail) — v2
+# Test Cases: Event Booking (List + Detail) — v3
 
-> Nguồn: `analysis.md` + `plan-tcs.md` (v2, dựa trên Figma Page 3). Mỗi Screen là 1 heading `##` riêng để `/export-xlsx` tách sheet-per-Screen.
+> Nguồn: `analysis.md` + `plan-tcs.md` (v2, dựa trên Figma Page 3 — không đổi ở v3). Mỗi Screen là 1 heading `##` riêng để `/export-xlsx` tách sheet-per-Screen.
 > TC gắn `[UNCONFIRMED]` ở đầu Test Scenario = trace tới AC đang status **TBD** trong `analysis.md` (AC-06, AC-13, AC-16) — cần PM/BA confirm trước khi automation dựa vào các TC này.
+> v3 = bản cập nhật sau `/review-tcs` (xem `review_report.md`): fix 3 issue Major (TC Independence EVD-015/EVD-018, sai Traceability EVL-025, thiếu negative Pagination) + 2 issue Minor (quy ước Category mở rộng, bổ sung TC Zoom).
+> Quy ước cột Category: ngoài 4 giá trị gốc theo skill (UI/Validate/Behavior/Logic — component-level; Happy Path/Negative/Security — flow-level), module này dùng thêm 4 giá trị mở rộng cho rõ nghĩa hơn: **Data** (data mapping/format), **Boundary** (kỹ thuật BVA), **Behavior (Web)** / **UI (Desktop)** (TC theo Testing Dimensions platform). Đây là quy ước riêng của module, không phải lỗi.
 
 ## Bảng tổng hợp số lượng Test Case
 
 | Screen | Tổng TC | Critical | High | Medium | Low | `[UNCONFIRMED]` |
 |---|---|---|---|---|---|---|
-| Event List | 51 | 2 | 13 | 13 | 23 | 9 |
-| Event Detail | 49 | 2 | 19 | 12 | 16 | 8 |
-| **Tổng** | **100** | **4** | **32** | **25** | **39** | **17** |
+| Event List | 53 | 2 | 13 | 14 | 24 | 9 |
+| Event Detail | 50 | 2 | 19 | 12 | 17 | 8 |
+| **Tổng** | **103** | **4** | **32** | **26** | **41** | **17** |
 
 | Category (component-level: UI/Logic/Behavior/Data · flow-level: Negative/Boundary) | Số TC |
 |---|---|
 | UI (bao gồm UI (Desktop)) | 40 |
 | Logic | 24 |
 | Data | 11 |
-| Behavior (bao gồm Behavior (Web)) | 17 |
+| Behavior (bao gồm Behavior (Web)) | 19 |
 | Boundary | 5 |
-| Negative | 3 |
+| Negative | 4 |
 
-> Risk Level: 18 High · 45 Medium · 37 Low.
+> Risk Level: 18 High · 45 Medium · 40 Low.
+> v3: +3 TC so với v2 (EVL-052 negative Pagination, EVL-053 + EVD-050 Zoom 125%/150%) sau khi fix review_report.md.
 
 ## Event List
 
@@ -66,7 +69,7 @@
 | EVL-022 | Sidebar Category Filter | Logic | Medium | AC-10 | Check bỏ chọn 1 category trong khi vẫn còn category khác đang chọn cập nhật đúng kết quả | Người dùng đang tick sẵn 2 category "投資" và "テクノロジー" | 1. Bỏ tick category "投資" | Event Grid chỉ còn hiển thị 21 event thuộc category "テクノロジー", category "投資" không còn ảnh hưởng kết quả | Bỏ tick 投資, giữ テクノロジー | Medium |
 | EVL-023 | Sidebar Category Filter | Logic | Medium | AC-10 | Check bỏ chọn toàn bộ category trả về danh sách đầy đủ ban đầu | Người dùng đang tick sẵn category "ビジネス" | 1. Bỏ tick category "ビジネス" (không còn category nào được chọn) | Event Grid quay về hiển thị toàn bộ event (giống trạng thái ban đầu khi chưa filter) | Bỏ tick tất cả category | Medium |
 | EVL-024 | Sidebar Category Filter | Data | Low | AC-09 | Check số đếm bên cạnh mỗi category khớp đúng số lượng event thực tế thuộc category đó | Người dùng đang ở trang /events | 1. Tick category "写真"<br>2. Đếm tổng số event trả về trong Event Grid (qua toàn bộ trang, dùng Pagination) | Tổng số event trả về = 15, khớp đúng số đếm "(15)" hiển thị cạnh checkbox "写真" | Category: 写真, kỳ vọng 15 kết quả | Medium |
-| EVL-025 | Sidebar Category Filter | Negative | Low | N/A | [UNCONFIRMED] Check chọn category không có event nào thỏa điều kiện kết hợp hiển thị empty state rõ ràng | Người dùng đang ở trang /events | 1. Chọn tổ hợp tab + category không có event nào thỏa (VD tab "勉強会" + category "写真" nếu không có dữ liệu khớp) | Event Grid hiển thị empty state với message rõ ràng (VD "該当するイベントがありません"), không hiển thị grid trống trơn không có thông báo — hành vi empty state chưa được đặc tả rõ trong SPEC, cần PM/BA xác nhận nội dung message | Tab: 勉強会, Category: 写真 | Low |
+| EVL-025 | Sidebar Category Filter | Negative | Low | AC-12, AC-13 | [UNCONFIRMED] Check chọn category không có event nào thỏa điều kiện kết hợp hiển thị empty state rõ ràng | Người dùng đang ở trang /events | 1. Chọn tổ hợp tab + category không có event nào thỏa (VD tab "勉強会" + category "写真" nếu không có dữ liệu khớp) | Event Grid hiển thị empty state với message rõ ràng (VD "該当するイベントがありません"), không hiển thị grid trống trơn không có thông báo — hành vi empty state chưa được đặc tả rõ trong SPEC, cần PM/BA xác nhận nội dung message | Tab: 勉強会, Category: 写真 | Low |
 | EVL-026 | Event Card | Data | Medium | AC-01 | Check Event Grid hiển thị đúng 9 thẻ sự kiện trên 1 trang khi chưa áp dụng filter | Người dùng đang ở trang /events, chưa filter | 1. Đếm số card hiển thị trong Event Grid trang 1 | Grid hiển thị đúng 9 card, xếp 3 cột x 3 hàng | N/A | High |
 | EVL-027 | Event Card | Data | Medium | AC-02 | Check Card hiển thị đầy đủ và đúng các field: thumbnail, category tag, tiêu đề, ngày, giá | Card 1 trong Event Grid là "キャッシュフロー最適化ワークショップ" | 1. Quan sát Card 1 trong Event Grid | Card hiển thị: thumbnail, tag "投資", tiêu đề "キャッシュフロー最適化ワークショップ", ngày "📅 2026-09-15", giá "¥80,000" | Card: キャッシュフロー最適化ワークショップ | High |
 | EVL-028 | Event Card | UI | Low | AC-03 | [UI Visual] Check star rating hiển thị đúng số sao đã tô trên Card | Card 1 trong Event Grid có rating 4/5 sao | 1. Quan sát khu vực star rating trên Card 1 | Hiển thị đúng "★★★★☆" (4 sao tô đậm, 1 sao rỗng) | Card rating: 4/5 | Low |
@@ -86,6 +89,8 @@
 | EVL-039 | Pagination | Logic | Medium | AC-08 | Check click sang trang 2 tải đúng bộ 9 event tiếp theo và giữ nguyên filter/tab đang áp dụng | Người dùng đang tick category "投資", đang ở trang 1 | 1. Click số trang "2" trong Pagination | Event Grid hiển thị 9 event tiếp theo thuộc category "投資" (không reset filter), nút "2" chuyển sang trạng thái active | Category: 投資, chuyển sang trang 2 | High |
 | EVL-040 | Pagination | Logic | Medium | AC-08 | Check click vào trang cuối cùng (trang 5) hiển thị đúng số event còn lại, không có row/card trống | Người dùng đang ở trang 1, tổng có 5 trang | 1. Click số trang "5" | Event Grid hiển thị đúng số event còn lại của trang cuối (≤ 9 card), không có card rỗng/placeholder | Chuyển sang trang 5 | Medium |
 | EVL-041 | Pagination | Data | Low | AC-08 | Check tổng số trang hiển thị đúng tương ứng với tổng số event sau khi filter theo category có ít kết quả | Người dùng chưa filter, Pagination hiển thị 5 trang | 1. Tick category "アウトドア" (8 event) | Pagination chỉ hiển thị 1 trang (vì 8 event < 9/trang), không còn hiển thị trang 2-5 | Category: アウトドア (8 event) | Medium |
+| EVL-052 | Pagination | Negative | Low | AC-08 | Check truy cập trực tiếp URL với số trang vượt quá tổng số trang hiện có xử lý hợp lý, không crash | Tổng có 5 trang, chưa filter | 1. Truy cập trực tiếp URL `/events?page=999` | Trang xử lý hợp lý (redirect về trang cuối cùng hợp lệ hoặc hiển thị empty state rõ ràng), không crash trắng trang, không hiển thị lỗi kỹ thuật (stack trace) | URL: /events?page=999 | Medium |
+| EVL-053 | Event List Screen | Behavior (Web) | Low | N/A | Check trang danh sách không vỡ layout, chữ không bị cắt khi zoom trình duyệt lên 125% và 150% | Người dùng đang ở trang /events, zoom mặc định 100% | 1. Zoom trình duyệt lên 125%<br>2. Quan sát layout<br>3. Zoom tiếp lên 150%<br>4. Quan sát layout | Ở cả 2 mức zoom, layout không vỡ, text không bị cắt/đè lên nhau, Hero Banner và Event Grid vẫn đọc được đầy đủ | Zoom 125%, 150% | Low |
 | EVL-042 | Event List Screen | Behavior (Web) | Low | N/A | [UNCONFIRMED] Check refresh trang (F5) khi đang áp dụng filter category thì filter reset về mặc định | Người dùng đang tick category "投資", tab "セミナー" | 1. Nhấn F5 | Trang tải lại từ đầu, category filter và tab quay về trạng thái mặc định (không tick category nào, tab "すべてのイベント" active) — vì đây là mock frontend Phase 1, chưa xác nhận có lưu state filter qua URL query hay không, cần PM/BA confirm | Category: 投資, Tab: セミナー, nhấn F5 | Medium |
 | EVL-043 | Event List Screen | Behavior (Web) | Low | N/A | Check truy cập trực tiếp URL `/events` (bookmark) hiển thị đúng trang danh sách ở trạng thái mặc định | N/A | 1. Nhập trực tiếp URL `/events` vào address bar và Enter | Trang tải đúng danh sách sự kiện mặc định: tab "すべてのイベント" active, không category nào được tick | URL: /events | Low |
 | EVL-044 | Event List Screen | Behavior (Web) | Low | N/A | Check nút Back của trình duyệt sau khi điều hướng sang Event Detail quay lại đúng trạng thái Event List trước đó | Người dùng đang tick category "写真", đã click "詳細を見る" sang trang Detail | 1. Từ trang Detail, click nút Back của trình duyệt | Trang quay lại `/events` đúng trạng thái filter category "写真" đã tick trước đó (không reset về mặc định) | Category: 写真, Browser Back | Medium |
@@ -122,7 +127,7 @@ Default state: Đóng
 |---|---|---|---|---|---|---|---|---|---|---|
 | EVD-013 | Notes Accordion | UI | Medium | AC-22 | Check accordion "注意事項" ở trạng thái đóng mặc định khi vào trang | Người dùng vừa mở trang Detail, chưa tương tác | 1. Quan sát khu vực Notes ngay sau Curriculum | Chỉ hiển thị 1 dòng: "⚠ 受講に関する注意事項 — キャンセルポリシー・持参物・オンライン受講条件など" kèm chevron "∨" (hướng xuống), không hiển thị nội dung chi tiết bên dưới | N/A | High |
 | EVD-014 | Notes Accordion | Behavior | Medium | AC-22 | Check click vào header accordion mở rộng hiển thị nội dung chi tiết (transition Đóng → Mở) | Accordion đang ở trạng thái đóng | 1. Click vào dòng "⚠ 受講に関する注意事項..." | Accordion mở rộng, hiển thị đầy đủ nội dung注意事項 bên dưới, chevron đổi hướng thành "∧" (hướng lên) | Click header accordion | Medium |
-| EVD-015 | Notes Accordion | Behavior | Medium | AC-22 | Check click lại vào header khi accordion đang mở thu gọn về trạng thái đóng (back transition Mở → Đóng) | Accordion đang ở trạng thái mở (đã thực hiện EVD-014) | 1. Click lại vào header accordion đang mở | Accordion thu gọn về đúng trạng thái đóng ban đầu (chỉ hiện 1 dòng cảnh báo), chevron đổi lại thành "∨" | Click header accordion lần 2 | Medium |
+| EVD-015 | Notes Accordion | Behavior | Medium | AC-22 | Check click lại vào header khi accordion đang mở thu gọn về trạng thái đóng (back transition Mở → Đóng) | Accordion đang ở trạng thái đóng (mặc định khi vào trang) | 1. Click header accordion để mở (accordion chuyển sang trạng thái mở)<br>2. Click lại vào header accordion đang mở | Accordion thu gọn về đúng trạng thái đóng ban đầu (chỉ hiện 1 dòng cảnh báo), chevron đổi lại thành "∨" | Click header accordion 2 lần liên tiếp | Medium |
 | EVD-047 | Notes Accordion | UI (Desktop) | Low | AC-22 | Check mở accordion bằng phím Enter hoặc Space khi header đang được focus | Accordion đang đóng, header đang được focus qua phím Tab | 1. Nhấn phím Enter (hoặc Space) | Accordion mở rộng hiển thị nội dung注意事項 đầy đủ, tương đương click chuột | Focus header, nhấn Enter | Low |
 
 **State Transition — Sidebar Tab đăng ký (AC-25, AC-26)**
@@ -136,7 +141,7 @@ Default state: Đóng
 |---|---|---|---|---|---|---|---|---|---|---|
 | EVD-016 | Sidebar — Tab đăng ký | UI | High | AC-25 | [UI Visual] Check tab "個人申し込み" ở trạng thái active mặc định khi vào trang | Người dùng vừa mở trang Detail | 1. Quan sát khu vực tab trên cùng Sidebar | Tab "個人申し込み" hiển thị active (nền trắng, chữ tím đậm), tab "グループ申し込み" hiển thị inactive (nền xám nhạt, chữ xám) | N/A | High |
 | EVD-017 | Sidebar — Tab đăng ký | Behavior | High | AC-26 | Check click tab "グループ申し込み" chuyển đúng trạng thái active (transition 個人 → グループ) | Tab "個人申し込み" đang active | 1. Click tab "グループ申し込み" | Tab "グループ申し込み" chuyển sang active, tab "個人申し込み" chuyển về inactive | Click tab グループ申し込み | High |
-| EVD-018 | Sidebar — Tab đăng ký | Behavior | High | AC-26 | Check click lại tab "個人申し込み" từ trạng thái グループ quay đúng về trạng thái ban đầu (back transition グループ → 個人) | Tab "グループ申し込み" đang active (đã thực hiện EVD-017) | 1. Click tab "個人申し込み" | Tab "個人申し込み" chuyển lại active, tab "グループ申し込み" chuyển về inactive | Click tab 個人申し込み lần 2 | High |
+| EVD-018 | Sidebar — Tab đăng ký | Behavior | High | AC-26 | Check click lại tab "個人申し込み" từ trạng thái グループ quay đúng về trạng thái ban đầu (back transition グループ → 個人) | Tab "個人申し込み" đang active (mặc định khi vào trang) | 1. Click tab "グループ申し込み" để chuyển sang active<br>2. Click lại tab "個人申し込み" | Tab "個人申し込み" chuyển lại active, tab "グループ申し込み" chuyển về inactive | Click tab グループ申し込み rồi click lại 個人申し込み | High |
 | EVD-019 | Sidebar — Tab đăng ký | Logic | High | AC-26 | [UNCONFIRMED] Check chuyển từ tab "個人申し込み" (đã set Số lượng = 5) sang tab "グループ申し込み" thì Số lượng reset về giá trị mặc định | Tab "個人申し込み" đang active, Số lượng đã chỉnh thành 5 | 1. Set Số lượng = 5 ở tab "個人申し込み"<br>2. Click sang tab "グループ申し込み" | Số lượng reset về giá trị mặc định của グループ申し込み (giả định về 1, hoặc mặc định riêng của nhóm nếu có) thay vì giữ nguyên 5 — chưa có design tham chiếu cho nội dung Sidebar ở trạng thái tab グループ申し込み, cần PM/BA xác nhận trước khi chốt (AMB mới, liên quan AMB-06 nhóm) | Số lượng = 5 trước khi chuyển tab | Medium |
 | EVD-020 | Sidebar — Dropdown loại đăng ký | UI | Medium | AC-27 | Check dropdown loại đăng ký hiển thị đúng giá trị mặc định "通常申し込み" | Tab "個人申し込み" đang active, chưa tương tác dropdown | 1. Quan sát dropdown ngay dưới khu vực tab | Hiển thị "通常申し込み ∨" | N/A | Medium |
 | EVD-021 | Sidebar — Dropdown loại đăng ký | Behavior | Medium | AC-27 | [UNCONFIRMED] Check mở dropdown hiển thị option đang chọn ở trạng thái highlighted kèm danh sách option khác | Dropdown đang hiển thị "通常申し込み" | 1. Click vào dropdown | Dropdown mở ra, option "通常申し込み" hiển thị highlighted (đang được chọn) — danh sách đầy đủ các option khác ngoài "通常申し込み" chưa được xác nhận từ design (chỉ quan sát được giá trị mặc định trong screenshot), cần PM/BA cung cấp đầy đủ danh sách option trước khi viết TC chọn option khác | Click dropdown loại đăng ký | Low |
@@ -189,3 +194,4 @@ Ngoài biên: giảm dưới 1 (blocked), tăng trên 50 (blocked)
 | EVD-043 | Event Detail Screen | Behavior (Web) | Low | N/A | [UNCONFIRMED] Check refresh trang (F5) khi đã chỉnh Số lượng và Tab thì lựa chọn reset về mặc định | Tab "グループ申し込み" đang active, số lượng = 5 | 1. Nhấn F5 | Trang tải lại từ đầu, Tab quay về mặc định "個人申し込み", Số lượng quay về "1" — vì là mock frontend Phase 1 không lưu state qua URL, cần PM/BA confirm nếu có yêu cầu khác | Tab: グループ申し込み, qty=5, F5 | Low |
 | EVD-044 | Event Detail Screen | Behavior (Web) | Low | N/A | Check giao diện Sidebar sticky vẫn cố định đúng vị trí khi cuộn trang xuống phần Curriculum/Notes | Người dùng đang ở trang Detail, nội dung đủ dài để cuộn | 1. Cuộn trang xuống đến khu vực Notes Accordion | Sidebar phải vẫn hiển thị cố định trong khung nhìn (sticky), không bị cuộn mất khỏi màn hình | Cuộn trang xuống | Medium |
 | EVD-045 | Event Detail Screen | Behavior (Web) | Low | N/A | Check trang chi tiết hiển thị nhất quán trên các trình duyệt Chrome, Safari, Firefox, Edge | N/A | 1. Mở `/events/:id` lần lượt trên Chrome, Safari, Firefox, Edge<br>2. So sánh layout, Sidebar sticky và nút CTA | Layout và hành vi sticky nhất quán giữa các trình duyệt, không có lỗi console JS nghiêm trọng | Chrome / Safari / Firefox / Edge | Low |
+| EVD-050 | Event Detail Screen | Behavior (Web) | Low | N/A | Check trang chi tiết không vỡ layout, chữ không bị cắt khi zoom trình duyệt lên 125% và 150% | Người dùng đang ở trang Detail, zoom mặc định 100% | 1. Zoom trình duyệt lên 125%<br>2. Quan sát layout, đặc biệt khu vực Sidebar sticky<br>3. Zoom tiếp lên 150%<br>4. Quan sát layout | Ở cả 2 mức zoom, layout không vỡ, text không bị cắt/đè lên nhau, Sidebar vẫn đọc được đầy đủ và giữ đúng vị trí sticky | Zoom 125%, 150% | Low |
