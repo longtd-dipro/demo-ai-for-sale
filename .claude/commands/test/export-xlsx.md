@@ -25,14 +25,19 @@ Ví dụ:
 1. Xác định đường dẫn file `.md` từ input của user (tuyệt đối hoặc tương đối từ root project)
 2. Kiểm tra file tồn tại
 3. **Nếu file là `test-cases.md` và user chưa chỉ định `web`/`app` trong prompt** → hỏi user: "Xuất theo template Web hay App?" trước khi chạy script. Không đoán.
-4. Chạy script:
+4. Chạy script — resolve python3 theo thứ tự ưu tiên:
+   - `~/.venvs/qa-tools/bin/python3` (venv riêng của dự án, nếu tồn tại)
+   - `python3` (system fallback)
 
 ```bash
+# Resolve python3
+PYTHON=$([ -f "$HOME/.venvs/qa-tools/bin/python3" ] && echo "$HOME/.venvs/qa-tools/bin/python3" || echo "python3")
+
 # test-cases.md
-/Users/dipro/.venvs/qa-tools/bin/python3 .claude/scripts/md_to_xlsx.py <file_path> <web|app>
+$PYTHON .claude/scripts/md_to_xlsx.py <file_path> <web|app>
 
 # artifact khác
-/Users/dipro/.venvs/qa-tools/bin/python3 .claude/scripts/md_to_xlsx.py <file_path>
+$PYTHON .claude/scripts/md_to_xlsx.py <file_path>
 ```
 
 5. Báo kết quả: đường dẫn file `.xlsx` vừa tạo (cùng thư mục với file `.md` input)
@@ -63,4 +68,4 @@ Ví dụ:
 ## Lưu ý
 
 - File `.xlsx` ghi đè nếu đã tồn tại cùng tên
-- Nếu script báo lỗi `ModuleNotFoundError: openpyxl`, chạy: `python3 -m venv /Users/dipro/.venvs/qa-tools && /Users/dipro/.venvs/qa-tools/bin/pip install openpyxl`
+- Nếu script báo lỗi `ModuleNotFoundError: openpyxl`, chạy: `python3 -m venv ~/.venvs/qa-tools && ~/.venvs/qa-tools/bin/pip install openpyxl`

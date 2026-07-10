@@ -33,6 +33,17 @@ SUMMARY_LAST_ROW = 17  # template chỉ dựng sẵn formula Summary tới dòng
 # md header (lowercase) -> template header (lowercase) alias, khi tên không khớp 1-1
 TC_HEADER_ALIASES = {
     "risk level": "risk",
+    # Japanese column name aliases
+    "機能名": "function name",
+    "カテゴリ": "category",
+    "リスクレベル": "risk",
+    "トレーサビリティid": "traceability id",
+    "テストシナリオ": "test scenario",
+    "事前条件": "precondition",
+    "手順": "steps",
+    "期待結果": "expected results",
+    "テストデータ": "test data",
+    "優先度": "priority",
 }
 # Formula/dropdown trong template chỉ có sẵn tới dòng này (fixed range, đã confirm với user)
 TC_TEMPLATE_MAX_ROW = 97
@@ -202,7 +213,9 @@ def guess_module_name(content, input_path):
 
 def is_tc_table(headers):
     lower_headers = [h.strip().lower() for h in headers]
-    return "test scenario" in lower_headers and "id" in lower_headers
+    # Resolve aliases first so Japanese headers ("テストシナリオ") are recognized too
+    resolved = [TC_HEADER_ALIASES.get(h, h) for h in lower_headers]
+    return "test scenario" in resolved and "id" in resolved
 
 
 def classify_sections(content, fallback_heading):
