@@ -1,800 +1,575 @@
-# Design Spec — Event Booking UI
+# デザイン仕様書 — イベント予約UI
 
-> **Purpose:** Visual specification for the Designer agent to recreate in Figma.  
-> Read alongside `SPEC.md` (business requirements).  
-> All measurements in px. All colors in HEX. Font: **Noto Sans JP** throughout.
+> **目的:** DesignerエージェントがFigmaで再現するためのビジュアル仕様書。
+> `SPEC.md`（業務要件）と合わせて読むこと。
+> すべての寸法はpx、すべての色はHEX。フォント: **Noto Sans JP** 全画面共通。
+>
 
 ---
 
-## 1. Design Tokens
+## 1. デザイントークン
 
-### 1.1 Color Palette
+### 1.1 カラーパレット
 
-| Token | Hex | Usage |
+| トークン | Hex | 用途 |
 |---|---|---|
-| `purple-900` | `#1E1B4B` | Page titles, body text dark |
-| `purple-700` | `#3730A3` | Secondary headings |
-| `purple-600` | `#4F46E5` | Hover states |
-| `purple-500` | `#6D28D9` | Primary CTA background |
-| `purple-400` | `#7C3AED` | Buttons, active tab underline, price text |
-| `purple-300` | `#8B5CF6` | Secondary buttons hover |
-| `purple-100` | `#EDE9FF` | Category badge background, tab bg |
-| `purple-50` | `#F5F3FF` | Card hover, light accent |
-| `pink-500` | `#DB2777` | Logo accent, hero badge text |
-| `pink-400` | `#EC4899` | Hero price text, gradient start |
-| `bg-page` | `#EEEAF5` | Page background (content area) |
-| `bg-navbar` | `#0B0118` | Navbar background |
-| `bg-hero-start` | `#1A0A3D` | Hero gradient start (left) |
-| `bg-hero-end` | `#050210` | Hero gradient end (right) |
-| `bg-card` | `#FFFFFF` | Card / panel background |
-| `bg-input` | `#F7F5FF` | Input field background |
-| `text-primary` | `#1E1B4B` | Main body text |
-| `text-secondary` | `#6B7280` | Meta, descriptions, labels |
-| `text-disabled` | `#9CA3AF` | Placeholder, disabled |
-| `text-white` | `#FFFFFF` | Text on dark/colored backgrounds |
-| `border-light` | `#E5E7EB` | Dividers, input borders |
-| `border-purple` | `#DDD6FE` | Purple-toned borders |
-| `orange-badge-bg` | `#FFF3E0` | 有料 badge background |
-| `orange-badge-text` | `#D97706` | 有料 badge text |
-| `green-online` | `#059669` | Online badge background |
-| `star-yellow` | `#FBBF24` | Star rating color |
-| `red-price` | `#DC2626` | Total price in checkout panel |
-| `shadow-card` | `rgba(0,0,0,0.08)` | Card drop shadow |
-| `shadow-panel` | `rgba(109,40,217,0.12)` | Sidebar panel shadow |
+| `purple-900` | `#1E1B4B` | ページタイトル・本文（濃色） |
+| `purple-700` | `#3730A3` | サブ見出し |
+| `purple-600` | `#4F46E5` | ホバー状態 |
+| `purple-500` | `#6D28D9` | メインCTAボタン背景 |
+| `purple-400` | `#7C3AED` | ボタン・アクティブタブ下線・価格テキスト |
+| `purple-300` | `#8B5CF6` | サブボタン ホバー |
+| `purple-100` | `#EDE9FF` | カテゴリバッジ背景・タブ背景 |
+| `purple-50` | `#F5F3FF` | カードホバー・薄いアクセント |
+| `pink-500` | `#DB2777` | ロゴアクセント・ヒーローバッジテキスト |
+| `pink-400` | `#EC4899` | ヒーロー価格テキスト・グラデーション開始色 |
+| `bg-page` | `#EEEAF5` | ページ背景（コンテンツエリア） |
+| `bg-navbar` | `#0B0118` | ナビゲーションバー背景 |
+| `bg-hero-start` | `#1A0A3D` | ヒーローグラデーション開始（左） |
+| `bg-hero-end` | `#050210` | ヒーローグラデーション終了（右） |
+| `bg-card` | `#FFFFFF` | カード・パネル背景 |
+| `bg-input` | `#F7F5FF` | 入力フィールド背景 |
+| `text-primary` | `#1E1B4B` | メイン本文テキスト |
+| `text-secondary` | `#6B7280` | メタ情報・説明・ラベル |
+| `text-disabled` | `#9CA3AF` | プレースホルダー・無効状態 |
+| `text-white` | `#FFFFFF` | 暗色・カラー背景上のテキスト |
+| `border-light` | `#E5E7EB` | 区切り線・入力枠 |
+| `border-purple` | `#DDD6FE` | パープル系ボーダー |
+| `orange-badge-bg` | `#FFF3E0` | 「有料」バッジ背景 |
+| `orange-badge-text` | `#D97706` | 「有料」バッジテキスト |
+| `green-online` | `#059669` | オンラインバッジ背景 |
+| `star-yellow` | `#FBBF24` | 星評価の色 |
+| `red-price` | `#DC2626` | チェックアウトパネルの合計金額 |
+| `shadow-card` | `rgba(0,0,0,0.08)` | カードドロップシャドウ |
+| `shadow-panel` | `rgba(109,40,217,0.12)` | サイドバーパネルシャドウ |
 
-### 1.2 Typography
+### 1.2 タイポグラフィ
 
-| Style | Font | Weight | Size | Line Height |
+| スタイル | フォント | ウェイト | サイズ | 行間 |
 |---|---|---|---|---|
-| Hero title | Noto Sans JP | 900 (Black) | 36px | 44px |
-| Hero subtitle | Noto Sans JP | 400 | 15px | 24px |
-| Page title | Noto Sans JP | 700 | 24px | 32px |
-| Section title | Noto Sans JP | 700 | 18px | 28px |
-| Card title | Noto Sans JP | 600 | 14px | 22px |
-| Body default | Noto Sans JP | 400 | 14px | 22px |
-| Body small | Noto Sans JP | 400 | 12px | 18px |
-| Label | Noto Sans JP | 500 | 13px | 20px |
-| Price large | Noto Sans JP | 700 | 28px | 36px |
-| Price card | Noto Sans JP | 700 | 14px | 20px |
-| Button primary | Noto Sans JP | 700 | 15px | — |
-| Button secondary | Noto Sans JP | 600 | 14px | — |
-| Badge | Noto Sans JP | 500 | 11px | — |
-| Nav link | Noto Sans JP | 400 | 14px | — |
+| ヒーロータイトル | Noto Sans JP | 900 (Black) | 36px | 44px |
+| ヒーローサブタイトル | Noto Sans JP | 400 | 15px | 24px |
+| ページタイトル | Noto Sans JP | 700 | 24px | 32px |
+| セクションタイトル | Noto Sans JP | 700 | 18px | 28px |
+| カードタイトル | Noto Sans JP | 600 | 14px | 22px |
+| 本文（標準） | Noto Sans JP | 400 | 14px | 22px |
+| 本文（小） | Noto Sans JP | 400 | 12px | 18px |
+| ラベル | Noto Sans JP | 500 | 13px | 20px |
+| 価格（大） | Noto Sans JP | 700 | 28px | 36px |
+| 価格（カード） | Noto Sans JP | 700 | 14px | 20px |
+| プライマリボタン | Noto Sans JP | 700 | 15px | — |
+| セカンダリボタン | Noto Sans JP | 600 | 14px | — |
+| バッジ | Noto Sans JP | 500 | 11px | — |
+| ナビリンク | Noto Sans JP | 400 | 14px | — |
 
-### 1.3 Spacing
+### 1.3 スペーシング
 
 ```
 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64px
 ```
 
-### 1.4 Border Radius
+### 1.4 角丸（ボーダーラジアス）
 
-| Element | Radius |
+| 要素 | 半径 |
 |---|---|
-| Card | 12px |
-| Button primary | 8px |
-| Badge / pill | 9999px |
-| Input field | 8px |
-| Modal popup | 20px |
-| Sidebar panel | 16px |
-| Image thumbnail (top corners only) | 12px |
+| カード | 12px |
+| プライマリボタン | 8px |
+| バッジ・ピル | 9999px |
+| 入力フィールド | 8px |
+| モーダルポップアップ | 20px |
+| サイドバーパネル | 16px |
+| 画像サムネイル（上角のみ） | 12px |
 
-### 1.5 Shadows
+### 1.5 シャドウ
 
 ```
-Card:    0px 4px 16px rgba(0,0,0,0.08)
-Panel:   0px 8px 32px rgba(109,40,217,0.12)
-Popup:   0px 24px 64px rgba(30,27,75,0.28)
+カード:    0px 4px 16px rgba(0,0,0,0.08)
+パネル:    0px 8px 32px rgba(109,40,217,0.12)
+ポップアップ: 0px 24px 64px rgba(30,27,75,0.28)
 ```
 
 ---
 
-## 2. Layout Grid
+## 2. レイアウトグリッド
 
-- Canvas width: **1440px**
-- Content max-width: **1360px** (centered, 40px padding each side)
-- Column gap (cards): **20px**
+- キャンバス幅: **1440px**
+- コンテンツ最大幅: **1360px**（中央揃え、左右40pxパディング）
+- カード間ギャップ: **20px**
 
 ---
 
-## 3. Screen 1 — Event List (`/events`)
+## 3. 画面1 — イベント一覧（`/events`）
 
-### 3.1 Navbar — height: 64px
+### 3.1 ナビゲーションバー — 高さ: 64px
 
 ```
-bg: #0B0118
-padding: 0 40px
-layout: flex row, align-center, justify-between
+背景: #0B0118
+パディング: 0 40px
+レイアウト: flex row, align-center, justify-between
 ```
 
-| Element | Spec |
+| 要素 | 仕様 |
 |---|---|
-| Logo mark | Circle 28×28px, gradient fill: #EC4899 → #7C3AED (diagonal) |
-| Logo text "Hapaniss" | 18px Bold, white, x=76 |
-| Nav links | 14px Regular, color #C4B5E6, gap 32px, centered vertically |
-| Nav items | セミナー · ワークショップ · 勉強会 · オンライン |
-| User avatar | Circle 36×36, bg #7C3AED, white initial "U", right side |
+| ロゴマーク | 円 28×28px、グラデーション: #EC4899 → #7C3AED（斜め） |
+| ロゴテキスト "Hapaniss" | 18px Bold、白 |
+| ナビリンク | 14px Regular、#C4B5E6、gap 32px |
+| ナビ項目 | セミナー · ワークショップ · 勉強会 · オンライン |
+| ユーザーアバター | 円 36×36、背景 #7C3AED、白イニシャル "U"、右側 |
 
-### 3.2 Hero Banner — height: 288px
+### 3.2 ヒーローバナー — 高さ: 288px
 
 ```
-bg: linear-gradient(to right, #1A0A3D 0%, #0D0523 55%, #050210 100%)
-padding-left: 80px
+背景: linear-gradient(to right, #1A0A3D 0%, #0D0523 55%, #050210 100%)
+左パディング: 80px
 ```
 
-| Element | Spec |
+| 要素 | 仕様 |
 |---|---|
-| "おすすめイベント" badge | Pill, bg rgba(236,72,153,0.25), text #F9A8D4, font 11px Medium |
-| Hero title | "上場者向け投資戦略" — 36px Black, white, y=88 from hero top |
-| Hero subtitle | "株式投資の基礎から実践まで、プロが徹底解説" — 15px Regular, color #C4B5E6 |
-| Price label | "今すぐ ¥5,000" — 15px SemiBold, color #F9A8D4 (pink-300) |
-| CTA button | "今すぐ申し込む →", bg #7C3AED, white text 14px Bold, h=44, radius=8, px=28 |
-| Right decoration | Candlestick chart area: x=860, w=500, h=240, dark overlay bg, green/red bar charts + white line graph |
+| 「おすすめイベント」バッジ | ピル、背景 rgba(236,72,153,0.25)、テキスト #F9A8D4、11px Medium |
+| ヒーロータイトル | 「上場者向け投資戦略」— 36px Black、白 |
+| ヒーローサブタイトル | 「株式投資の基礎から実践まで、プロが徹底解説」— 15px Regular、#C4B5E6 |
+| 価格ラベル | 「今すぐ ¥5,000」— 15px SemiBold、#F9A8D4 |
+| CTAボタン | 「今すぐ申し込む →」、背景 #7C3AED、白 14px Bold、h=44、radius=8、px=28 |
+| 右側装飾 | ローソク足チャート: 背景 rgba(255,255,255,0.06) radius 12px、緑/赤の交互バー、白ラインオーバーレイ |
 
-**Chart decoration spec (right side of hero):**
-- Dark semi-transparent container: bg rgba(255,255,255,0.06), radius 12px
-- 12–14 vertical bars alternating green (#22C55E opacity 0.8) and red (#EF4444 opacity 0.8), width 18px each, gap 28px
-- White line graph overlay connecting bar peaks, stroke 2px, opacity 0.4
-
-### 3.3 Tab Navigation — height: 52px
+### 3.3 タブナビゲーション — 高さ: 52px
 
 ```
-bg: #FFFFFF
-border-bottom: 1px solid #E5E7EB
-padding-left: 40px
+背景: #FFFFFF
+下ボーダー: 1px solid #E5E7EB
+左パディング: 40px
 ```
 
-| Tab | State | Style |
+| タブ | 状態 | スタイル |
 |---|---|---|
-| すべてのイベント | Active | color #7C3AED, 14px SemiBold, purple underline 3px radius 2px |
-| セミナー | Default | color #6B7280, 14px Regular |
-| ワークショップ | Default | same |
-| 勉強会 | Default | same |
-| オンライン | Default | same |
+| すべてのイベント | アクティブ | #7C3AED、14px SemiBold、紫下線 3px |
+| セミナー · ワークショップ · 勉強会 · オンライン | デフォルト | #6B7280、14px Regular |
 
-Tab gap: 40px between each
+タブ間ギャップ: 40px
 
-### 3.4 Content Layout — below tab bar
+### 3.4 コンテンツレイアウト
 
 ```
-padding: 24px 40px
-display: grid
+パディング: 24px 40px
 grid-template-columns: 220px 1fr
-gap: 24px
+ギャップ: 24px
 ```
 
-### 3.5 Left Sidebar — width: 220px
+### 3.5 左サイドバー — 幅: 220px
 
-```
-bg: transparent (no card background, just flat list)
-```
-
-| Element | Spec |
+| 要素 | 仕様 |
 |---|---|
-| Header "カテゴリ" | 14px Bold, color #1E1B4B |
-| Divider | 1px, color #E5E7EB, mt=8 mb=16 |
-| Checkbox item | h=36px, checkbox 16×16 radius 4px |
-| Checkbox active | bg #7C3AED (filled purple) with ✓ white |
-| Checkbox inactive | border 1.5px #D1D5DB, bg white |
-| Category label | 13px Regular, color #374151, ml=10 |
-| Count "(24)" | 12px Regular, color #9CA3AF, right-aligned |
+| ヘッダー「カテゴリ」 | 14px Bold、#1E1B4B |
+| 区切り線 | 1px #E5E7EB |
+| チェックボックス（オン） | 背景 #7C3AED（塗りつぶし）＋ ✓ 白 |
+| チェックボックス（オフ） | ボーダー 1.5px #D1D5DB |
+| カテゴリラベル | 13px Regular、#374151 |
+| 件数「(24)」 | 12px Regular、#9CA3AF、右揃え |
 
-Categories: 投資 · マーケティング · リーダーシップ · アウトドア · 写真 · テクノロジー · ビジネス
+カテゴリ: 投資 · マーケティング · リーダーシップ · アウトドア · 写真 · テクノロジー · ビジネス
 
-### 3.6 Event Card — 3 columns
+### 3.6 イベントカード — 3カラム
 
 ```
-width: calc((100% - 40px) / 3)  ≈ 356px
-height: auto (~300px)
-bg: #FFFFFF
-radius: 12px
-shadow: 0px 4px 16px rgba(0,0,0,0.08)
+幅: ≈356px  高さ: 自動（約300px）
+背景: #FFFFFF  角丸: 12px
+シャドウ: 0px 4px 16px rgba(0,0,0,0.08)
 ```
-
-**Card anatomy (top to bottom):**
 
 ```
 ┌─────────────────────────────────────┐
-│  [Photo thumbnail]  h=180px         │  ← gradient placeholder or real photo
-│  [Badge overlay: グループ申し込み]   │  ← top-left, pill purple bg
-│  [Badge overlay: オンライン]         │  ← top-left (if online), green bg
+│  [写真サムネイル]  h=180px            │  ← グラデーションプレースホルダー
+│  [バッジ: グループ申し込み] 左上       │  ← ピル、紫背景
+│  [バッジ: オンライン] 左上            │  ← ピル、緑背景
 ├─────────────────────────────────────┤
-│  [Category badge]  mt=12            │  ← pill #EDE9FF, text #7C3AED 11px
-│  [Event title]  mt=8                │  ← 14px SemiBold, 2 lines max, #1E1B4B
-│  [Date row] mt=8                    │  ← 📅 icon + date, 12px, #6B7280
-│  [Stars ★★★★☆]  [Price ¥XX,XXX]  │  ← stars #FBBF24, price #7C3AED 14px Bold
-│  [詳細を見る button]  mt=12          │  ← full width, bg #7C3AED, white, h=36
+│  [カテゴリバッジ]  mt=12             │  ← ピル #EDE9FF、テキスト #7C3AED 11px
+│  [イベントタイトル]  mt=8            │  ← 14px SemiBold、最大2行
+│  [📅 日付]  mt=8                    │  ← 12px、#6B7280
+│  [★★★★☆]  [¥XX,XXX]             │  ← 星 #FBBF24、価格 #7C3AED 14px Bold
+│  [詳細を見るボタン]  mt=12           │  ← 全幅、背景 #7C3AED、白、h=36
 └─────────────────────────────────────┘
-padding: 0 14px 14px 14px
+パディング: 0 14px 14px 14px
 ```
 
-**Photo placeholder colors per category:**
+**カテゴリ別写真プレースホルダー グラデーション:**
 
-| Category | Gradient (top→bottom) |
+| カテゴリ | グラデーション |
 |---|---|
-| 投資 | `#1E1B4B` → `#312E81` with candlestick chart overlay (white lines 20% opacity) |
-| マーケティング | `#0C4A6E` → `#0E7490` |
-| リーダーシップ | `#1F2937` → `#374151` with subtle abstract pattern |
-| アウトドア | `#14532D` → `#166534` |
-| 写真 | `#1C1917` → `#292524` |
-| テクノロジー | `#0F172A` → `#1E3A5F` |
-| ビジネス | `#27272A` → `#3F3F46` |
+| 投資 | `#1E1B4B → #312E81` ＋ ローソク足チャートオーバーレイ（白 20% 不透明度） |
+| マーケティング | `#0C4A6E → #0E7490` |
+| リーダーシップ | `#1F2937 → #374151` |
+| アウトドア | `#14532D → #166534` |
+| 写真 | `#1C1917 → #292524` |
+| テクノロジー | `#0F172A → #1E3A5F` |
+| ビジネス | `#27272A → #3F3F46` |
 
-**Badge pills on photo:**
-- グループ申し込み: bg rgba(109,40,217,0.85), text white, 11px Medium, px=10 py=4
-- オンライン: bg rgba(5,150,105,0.85), text white, 11px Medium, px=10 py=4
+**写真上のバッジピル:**
+- グループ申し込み: 背景 rgba(109,40,217,0.85)、白テキスト、11px Medium
+- オンライン: 背景 rgba(5,150,105,0.85)、白テキスト、11px Medium
 
-### 3.7 Pagination — below cards
+### 3.7 ページネーション
 
 ```
-layout: flex row, centered, gap=8px
-mt: 40px mb: 48px
+レイアウト: flex row、中央揃え、gap=8px、mt=40px mb=48px
 ```
 
-| Element | Active | Default |
+| 要素 | アクティブ | デフォルト |
 |---|---|---|
-| Page button | bg #7C3AED, text white, 14px Bold | bg white, border #E5E7EB, text #6B7280 |
-| Size | 36×36px, radius 8px | same |
+| ページボタン | 背景 #7C3AED、白テキスト、14px Bold | 白背景、ボーダー #E5E7EB、#6B7280 |
+| サイズ | 36×36px、radius 8px | 同左 |
 
 ---
 
-## 4. Screen 2 — Event Detail (`/events/:id`)
+## 4. 画面2 — イベント詳細（`/events/:id`）
 
-### 4.1 Page background
+### 4.1 ページ背景
 ```
-bg: #EEEAF5
-```
-
-### 4.2 Top Navigation Bar — height: 56px
-
-```
-bg: #FFFFFF
-border-bottom: 1px solid #E5E7EB
+背景: #EEEAF5
 ```
 
-| Element | Spec |
+### 4.2 上部ナビゲーションバー — 高さ: 56px
+
+```
+背景: #FFFFFF
+下ボーダー: 1px solid #E5E7EB
+```
+
+| 要素 | 仕様 |
 |---|---|
-| Back link | "＜ セミナー詳細に戻る" — 14px Regular, color #7C3AED, x=40 |
-| Page title (center) | Event name truncated — 13px Regular, color #6B7280 |
-| Cart icon | Right side, icon 🛒, 36×36 circle bg #F5F3FF |
+| 戻るリンク | 「＜ セミナー詳細に戻る」— 14px Regular、#7C3AED、x=40 |
+| ページタイトル（中央） | イベント名（省略）— 13px Regular、#6B7280 |
+| カートアイコン | 右側、36×36 円、背景 #F5F3FF |
 
-### 4.3 Main Layout
+### 4.3 メインレイアウト
 
 ```
-padding: 32px 40px
-display: grid
+パディング: 32px 40px
 grid-template-columns: 1fr 340px
-gap: 40px
+ギャップ: 40px
 ```
 
-### 4.4 Left Column
+### 4.4 左カラム
 
-#### Event Header Card
+#### イベントヘッダーカード
 ```
-bg: #FFFFFF, radius: 12px, padding: 24px
-shadow: 0px 2px 12px rgba(0,0,0,0.06)
-display: grid
-grid-template-columns: 200px 1fr
-gap: 24px
+背景: #FFFFFF、角丸: 12px、パディング: 24px
+grid-template-columns: 200px 1fr、ギャップ: 24px
 ```
 
-| Element | Spec |
+| 要素 | 仕様 |
 |---|---|
-| **Left: Event thumbnail** | 200×160px, radius 8px, dark gradient (same category color from card spec above) with white chart lines overlay for 投資 category |
-| **有料 badge** | Pill bg #FFF3E0, text #D97706 "有料", 11px Bold, px=10 py=4 |
-| **Event title** | "キャッシュフロー最適化ワークショップ" — 24px Bold, color #1E1B4B |
-| **Description** | 13px Regular, color #6B7280, max 2 lines |
-| **Meta row** | Icons + text, 12px Regular, color #6B7280, flex row gap=24px |
+| イベントサムネイル | 200×160px、radius 8px、ダークグラデーション |
+| 有料バッジ | ピル 背景 #FFF3E0、テキスト #D97706、11px Bold |
+| イベントタイトル | 「キャッシュフロー最適化ワークショップ」— 24px Bold、#1E1B4B |
+| 説明文 | 13px Regular、#6B7280、最大2行 |
+| メタ行 | 📅 日付 · ⏰ 時間 · 📍 会場 · 👥 定員 — 12px Regular、#6B7280、gap=24px |
 
-Meta items: `📅 2026-09-15` · `⏰ 13:00〜17:00（4時間）` · `📍 東京ビジネスセンター` · `👥 定員 50名`
-
-#### Instructor Section
+#### 講師セクション
 ```
-bg: #FFFFFF, radius: 12px, padding: 20px 24px, mt: 16px
-display: flex, gap: 16px
+背景: #FFFFFF、角丸: 12px、パディング: 20px 24px、mt: 16px
+display: flex、ギャップ: 16px
 ```
 
-| Element | Spec |
+| 要素 | 仕様 |
 |---|---|
-| Photo | 72×72px circle, gradient bg #4C1D95 → #6D28D9 (placeholder for person photo) |
-| Name | "田中 太郎" — 15px Bold, #1E1B4B |
-| Title | "CFOコンサルタント / 元上場企業財務部長" — 12px Medium, #7C3AED |
-| Bio | 11-12px Regular, #6B7280, 3 lines max |
+| 写真 | 72×72px 円、グラデーション #4C1D95 → #6D28D9、白イニシャル "T" 24px Bold |
+| 氏名 | 「田中 太郎」— 15px Bold、#1E1B4B |
+| 肩書き | 「CFOコンサルタント」— 12px Medium、#7C3AED |
+| 経歴 | 12px Regular、#6B7280、最大3行 |
 
-#### Curriculum Section
+#### カリキュラムセクション
 ```
-bg: #FFFFFF, radius: 12px, padding: 24px, mt: 16px
-```
-
-Header: "カリキュラム／アジェンダ" — 16px Bold, #1E1B4B
-
-**Timeline item:**
-```
-layout: grid, grid-template-columns: 12px 80px 1fr, gap: 12px
-item-height: 64px (with 4px gap between items)
+背景: #FFFFFF、角丸: 12px、パディング: 24px、mt: 16px
 ```
 
-| Element | Spec |
+ヘッダー: 「カリキュラム／アジェンダ」— 16px Bold、#1E1B4B
+
+**タイムライン（4項目）:**
+
+| 要素 | 仕様 |
 |---|---|
-| Dot | 12×12px circle, bg #7C3AED |
-| Connector line | 2px wide, full height between dots, bg #DDD6FE |
-| Time | 12px Medium, color #7C3AED |
-| Title | 13px SemiBold, #1E1B4B |
-| Description | 11px Regular, #6B7280, mt=2 |
+| ドット | 12×12px 円、背景 #7C3AED |
+| 接続線 | 2px、背景 #DDD6FE |
+| 時刻 | 12px Medium、#7C3AED |
+| タイトル | 13px SemiBold、#1E1B4B |
+| 説明 | 11px Regular、#6B7280 |
 
-4 items: 13:00 / 14:30 / 15:30 / 16:30
+時刻: 13:00 / 14:30 / 15:30 / 16:30
 
-#### Notes Accordion
+#### 注意事項アコーディオン
 ```
-bg: #FFFFFF, radius: 12px, padding: 16px 24px, mt: 16px
-height: 56px (collapsed)
-border: 1px solid #E5E7EB
+背景: #FFFFFF、角丸: 12px、パディング: 16px 24px、mt: 16px
+高さ: 56px（折りたたみ時）、ボーダー: 1px solid #E5E7EB
 ```
+ラベル: 「⚠  受講に関する注意事項」— 13px Medium、#374151 ＋ 「∨」右側
 
-Label: "⚠  受講に関する注意事項" — 13px Medium, #374151  
-Arrow: "∨" right-aligned
-
-### 4.5 Right Sidebar (sticky) — width: 340px
+### 4.5 右サイドバー（スティッキー） — 幅: 340px
 
 ```
-bg: #FFFFFF
-radius: 16px
-padding: 0
-shadow: 0px 8px 32px rgba(109,40,217,0.12)
-position: sticky, top: 24px
+背景: #FFFFFF、角丸: 16px
+シャドウ: 0px 8px 32px rgba(109,40,217,0.12)
+position: sticky、top: 24px
 ```
 
-#### Tab Row — height: 48px
+#### タブ行 — 高さ: 48px
 ```
-bg: #F5F3FF
-radius: 16px (top only)
-display: flex
+背景: #F5F3FF、角丸: 16px（上角のみ）
 ```
 
-| Tab | Active | Inactive |
+| タブ | アクティブ | 非アクティブ |
 |---|---|---|
-| 個人申し込み | bg #7C3AED, text white, 13px SemiBold | transparent, text #7C3AED |
-| グループ申し込み | same but right | same |
+| 個人申し込み | 背景 #7C3AED、白テキスト、13px SemiBold | 透明、テキスト #7C3AED |
+| グループ申し込み | 同左 | 同左 |
 
-Each tab: 170×48px
+#### サイドバー本体 — パディング: 20px
 
-#### Sidebar body — padding: 20px
-
-| Element | Spec |
+| 要素 | 仕様 |
 |---|---|
-| Dropdown "通常申し込み" | h=40, bg #F7F5FF, border #DDD6FE, 13px Regular, radius 8px |
-| "参加人数" label | 12px Medium, #6B7280, mt=16 |
-| Quantity row | − button (36×36, bg #EDE9FF, text #7C3AED) + number (20px Bold, center) + ＋ button (36×36, bg #7C3AED, text white) |
-| Price "¥80,000" | 28px Bold, #1E1B4B, mt=16 |
-| "/ 1名" suffix | 13px Regular, #6B7280, aligned right of price baseline |
-| "カートに追加" | Full width, h=44, bg white, border 1.5px #7C3AED, text #7C3AED 14px SemiBold, radius 8px, mt=16 |
-| "今すぐ予約する" | Full width, h=48, bg #7C3AED, text white 15px Bold, radius 8px, mt=8 |
-| Security badge | "✅ 安全なオンライン決済を保証しています" — 11px Regular, #059669, mt=12 |
-| Sub-links | "カートに直接  \|  セミナー一覧に戻る" — 11px Regular, #7C3AED, centered, mt=8 |
+| ドロップダウン「通常申し込み」 | h=40、背景 #F7F5FF、ボーダー #DDD6FE、radius 8px |
+| 「参加人数」ラベル | 12px Medium、#6B7280、mt=16 |
+| − ボタン | 36×36、背景 #EDE9FF、テキスト #7C3AED |
+| 数量 | 20px Bold、中央 |
+| ＋ ボタン | 36×36、背景 #7C3AED、白テキスト |
+| 価格「¥80,000」 | 28px Bold、#1E1B4B、mt=16 |
+| 「/ 1名」 | 13px Regular、#6B7280 |
+| 「カートに追加」 | 全幅、h=44、ボーダー 1.5px #7C3AED、テキスト #7C3AED、radius 8px |
+| 「今すぐ予約する」 | 全幅、h=48、背景 #7C3AED、白テキスト 15px Bold、radius 8px |
+| セキュリティバッジ | 「✅ 安全なオンライン決済を保証しています」— 11px、#059669 |
+| サブリンク | 「カートに直接 \| セミナー一覧に戻る」— 11px、#7C3AED、中央 |
 
 ---
 
-## 5. Screen 3 — Checkout (`/checkout`)
+## 5. 画面3 — チェックアウト（`/checkout`）
 
-### 5.1 Page background
+### 5.1 ヘッダー — 高さ: 60px
 ```
-bg: #EEEAF5
-```
-
-### 5.2 Header — height: 60px
-```
-bg: #FFFFFF
-border-bottom: 1px solid #E5E7EB
+背景: #FFFFFF、下ボーダー: 1px solid #E5E7EB
 ```
 
-| Element | Spec |
+| 要素 | 仕様 |
 |---|---|
-| Back button | "＜ 戻る" — 14px Medium, #7C3AED, x=40 |
-| "CHECKOUT" | 18px Bold, #1E1B4B, horizontally centered |
-| Icons | 🛒 👤 — right side, x=right-40 |
+| 戻る「＜ 戻る」 | 14px Medium、#7C3AED、x=40 |
+| 「CHECKOUT」 | 18px Bold、#1E1B4B、中央揃え |
+| アイコン 🛒 👤 | 右側 |
 
-### 5.3 Step Indicator — height: 56px
-```
-bg: #FFFFFF
-border-bottom: 1px solid #F3F4F6
-display: flex, align-center, justify-center, gap: 0
-```
+### 5.2 ステップインジケーター — 高さ: 56px
 
-| Step | Active | Inactive |
+| ステップ | アクティブ | 非アクティブ |
 |---|---|---|
-| Circle | 28×28, bg #7C3AED, text white 13px Bold | 28×28, bg #E5E7EB, text #9CA3AF |
-| Label | 13px SemiBold, #7C3AED, ml=8 | 13px Regular, #9CA3AF |
-| Connector | 48px line, 2px, #E5E7EB between steps | same |
+| 丸 | 28×28、背景 #7C3AED、白 13px Bold | 28×28、背景 #E5E7EB、テキスト #9CA3AF |
+| ラベル | 13px SemiBold、#7C3AED | 13px Regular、#9CA3AF |
+| 接続線 | 48px、2px #E5E7EB | 同左 |
 
-Steps: ① ログイン情報 · ② 決済区分 · ③ 座席選択
+ステップ: ① ログイン情報 · ② 決済区分 · ③ 座席選択
 
-### 5.4 Main Layout
+### 5.3 メインレイアウト
 ```
-padding: 24px 40px
-display: grid
+パディング: 24px 40px
 grid-template-columns: 1fr 340px
-gap: 24px
+ギャップ: 24px
 ```
 
-### 5.5 Left Form Sections
+### 5.4 左フォームセクション
 
-Each section card:
+各セクションカード:
 ```
-bg: #FFFFFF, radius: 12px, padding: 20px 24px, mb: 12px
-shadow: 0px 2px 8px rgba(0,0,0,0.05)
-```
-
-**Section header pattern:**
-- Numbered badge: circle 24×24, bg #7C3AED, white number text 12px Bold
-- Section label next to badge: 13px SemiBold, #1E1B4B
-
-#### Section ① — ログイン情報
-User row: bg #F7F5FF, radius 8px, h=44px, padding 12px 16px  
-Content: "山田 太郎" 13px Medium + "✓ 確認済み" green badge + "変更する" link right
-
-#### Section ② — 決済区分
-Radio options, horizontal layout:  
-- "今すぐ払う" (active): radio filled #7C3AED + label 13px  
-- "後で払う": radio empty + label 13px
-
-#### Section — お申し込み内容
-Event thumbnail (60×60, same gradient as card) + event title 13px Bold + date 12px gray
-
-#### Section — グループ情報 (accordion)
-Header row: green-tinted bg (#F0FDF4), "グループ情報 ∨", 13px Medium, #065F46
-
-#### Section — 申し込みタイプ
-Question: "どのようにご購入しますか?" — 13px SemiBold
-
-Two options (full-width buttons):
-```
-Option A: "ギフトとして購入" — h=52, bg white, border 1.5px #E5E7EB, radius 10px
-Option B: "付帯で申し込む" — h=52, bg #F5F3FF, border 2px #7C3AED, radius 10px (selected state = purple border)
+背景: #FFFFFF、角丸: 12px、パディング: 20px 24px、mb: 12px
+シャドウ: 0px 2px 8px rgba(0,0,0,0.05)
 ```
 
-#### Section — 購入数
-```
-layout: flex align-center gap-16
-```
-- "−" button: 40×40, bg #EDE9FF, text #7C3AED, radius 8px
-- Number "5": 24px Bold, #1E1B4B, min-width 40px text-center
-- "＋" button: 40×40, bg #7C3AED, text white, radius 8px
-- Remaining: "最小1名 / 最大50名 / 残り47名" — 11px Regular, #9CA3AF, ml=16
+セクションヘッダー: 円 24×24 背景 #7C3AED ＋ ラベル 13px SemiBold #1E1B4B
 
-#### Section — 参加者情報
-Table structure, multiple rows (one per participant):
+**① ログイン情報**
+ユーザー行: 背景 #F7F5FF、radius 8px、h=44px — 「山田 太郎」13px ＋ 「✓ 確認済み」緑 ＋ 「変更する」右
 
-| Column | Width | Content |
+**② 決済区分**
+- 「今すぐ払う」（アクティブ）: ラジオ #7C3AED ＋ ラベル 13px
+- 「後で払う」: 空ラジオ ＋ ラベル 13px
+
+**お申し込み内容**
+サムネイル 60×60 ＋ イベントタイトル 13px Bold ＋ 日付 12px グレー
+
+**グループ情報（アコーディオン）**
+ヘッダー: 背景 #F0FDF4、「グループ情報 ∨」、13px Medium、#065F46
+
+**申し込みタイプ**
+質問: 「どのようにご購入しますか?」— 13px SemiBold
+
+```
+オプションA: 「ギフトとして購入」— h=52、白背景、ボーダー 1.5px #E5E7EB、radius 10px
+オプションB: 「付帯で申し込む」— h=52、背景 #F5F3FF、ボーダー 2px #7C3AED、radius 10px（選択中）
+```
+
+**購入数**
+- 「−」ボタン: 40×40、背景 #EDE9FF、テキスト #7C3AED、radius 8px
+- 数量「5」: 24px Bold、#1E1B4B
+- 「＋」ボタン: 40×40、背景 #7C3AED、白テキスト、radius 8px
+- 案内: 「最小1名 / 最大50名 / 残り47名」— 11px、#9CA3AF
+
+**参加者情報（テーブル）**
+
+| 列 | 幅 | 内容 |
 |---|---|---|
-| 参加者名 | 180px | Input field |
-| メール | 200px | Input field |
-| 電話番号 | 140px | Input field |
-| 会社名 | 140px | Input field |
-| 役職 | 140px | Input field |
+| 参加者名 | 180px | 入力 h=36 |
+| メール | 200px | 入力 |
+| 電話番号 | 140px | 入力 |
+| 会社名 | 140px | 入力 |
+| 役職 | 140px | 入力 |
 
-Input fields: h=36, bg #F9FAFB, border #E5E7EB, radius 6px, 12px Regular
+入力フィールド: 背景 #F9FAFB、ボーダー #E5E7EB、radius 6px、12px Regular
+「＋ 参加者を追加」: 13px Regular、#7C3AED、mt=12
 
-"＋ 参加者を追加" link: 13px Regular, #7C3AED, mt=12
+**③ 座席区分・座席選択**
 
-#### Section ③ — 座席区分・座席選択
+警告: ⚠ 「全てのチケットに関係ある場合のみ選んでください」— 背景 #FFFBEB、テキスト #D97706、radius 6px
 
-**Warning text:** ⚠ "全てのチケットに関係ある場合のみ選んでください" — 11px Regular, #D97706, bg #FFFBEB, padding 8px 12px, radius 6px
+販売区分ボタン（3つ、flex row）: 一般に販売 · 個別に申し込む · まとめて申し込む
+- デフォルト: ボーダー 1.5px #E5E7EB、白背景
+- アクティブ: ボーダー #7C3AED、背景 #F5F3FF
 
-**Sales type buttons (3 options, flex row):**
+ホールマップ:
 ```
-each: h=40, border 1.5px #E5E7EB, radius 8px, 13px Regular, bg white, flex-1
-active: border #7C3AED, text #7C3AED, bg #F5F3FF
-```
-Labels: 一般に販売 · 個別に申し込む · まとめて申し込む
-
-**Hall Map:**
-```
-w: full, h: 160px, radius: 12px
-bg: linear-gradient(135deg, #7C3AED 0%, #4C1D95 100%)
-"メインホール" label: 18px Bold, white, centered
-bottom caption: "← ステージ →" 12px, rgba(255,255,255,0.7)
+高さ: 160px、角丸: 12px
+背景: linear-gradient(135deg, #7C3AED 0%, #4C1D95 100%)
+「メインホール」ラベル: 18px Bold、白、中央
+「← ステージ →」: 12px、rgba(255,255,255,0.7)、下部
 ```
 
-**Calendar-style Seat Picker:**
+座席ピッカー（カレンダーグリッド）:
 ```
-mt: 12px
-bg: #F7F5FF, radius: 10px, padding: 16px
-Grid: 7 columns (Mon-Sun) × 3 rows
-header row: day labels Mon-Sun, 11px Medium, #6B7280
+背景: #F7F5FF、角丸: 10px、パディング: 16px
+グリッド: 7列 × 3行
 ```
+- 空席: 背景 #7C3AED、白テキスト、「A-11」10px
+- 予約済: 背景 #EDE9FF、テキスト #9CA3AF、「予約済」10px
 
-Seat cells: 90×28px, radius 6px
-- Available: bg #7C3AED, text white, "A-11" 10px
-- Reserved: bg #EDE9FF, text #9CA3AF, "予約済" 10px
+合計・割引:
+- 「¥400,000」: 26px Bold、#1E1B4B
+- 「ディスカウントコードを追加 ＋」: 12px、#7C3AED
 
-#### Total + Discount row
-```
-layout: flex, justify-between, align-center, mt: 8px
-```
-- Total: "¥400,000" — 26px Bold, #1E1B4B
-- Discount link: "ディスカウントコードを追加  ＋" — 12px Regular, #7C3AED
+支払い方法:
+- クレジットカード（アクティブ）: 下ボーダー 2px #7C3AED、テキスト #7C3AED 14px SemiBold
+- 銀行振込: テキスト #6B7280
 
-#### 支払い方法
-Two tabs:
-- クレジットカード (active): bg #F5F3FF, border-bottom 2px #7C3AED, text #7C3AED 14px SemiBold
-- 銀行振込: bg white, text #6B7280 14px Regular
+クレジットカードフィールド: カード番号（全幅）/ 有効期限 ＋ CVV ＋ カード名義（3列）
+フィールド: h=44、背景 #F9FAFB、ボーダー #E5E7EB、radius 8px
 
-Credit card form below (visible when active):
-```
-fields: カード番号 / 有効期限 / CVV / カード名義
-layout: カード番号 full-width, then 3-col for expiry/CVV/name
-field height: 44px, bg #F9FAFB, border #E5E7EB, radius 8px
-```
-
-### 5.6 Right Sticky Panel — width: 340px
+### 5.5 右スティッキーパネル — 幅: 340px
 
 ```
-bg: #FFFFFF
-radius: 16px
-padding: 24px
-shadow: 0px 8px 32px rgba(109,40,217,0.12)
-position: sticky, top: 24px
+背景: #FFFFFF、角丸: 16px、パディング: 24px
+シャドウ: 0px 8px 32px rgba(109,40,217,0.12)
 ```
 
-| Element | Spec |
+| 要素 | 仕様 |
 |---|---|
-| Header "ご注文内容" | 15px Bold, #1E1B4B |
-| "小計 (5名)" row | label 13px #6B7280 + value 13px Medium #1E1B4B, space-between |
-| "割引" row | same pattern, value "−¥0" |
-| Divider | 1px #E5E7EB, my=12 |
-| "合計金額" label | 13px Regular, #6B7280 |
-| "¥440,000" | 24px Bold, #DC2626 (red), right-aligned |
-| Discount code input | h=40, bg #F7F5FF, border #DDD6FE, radius 8px, placeholder "コードを入力", 13px |
-| "注文を確定する" | Full width, h=52, bg #7C3AED, text white 15px Bold, radius 10px, mt=12 |
-| Sub-links | "カートに直接 / セミナー一覧に戻る" — 11px Regular, #7C3AED, centered, mt=8 |
-| Warning | "⚠ 返金・キャンセルポリシー…" — 10px Regular, #D97706, bg #FFFBEB, padding 8px, radius 6px, mt=12 |
+| 「ご注文内容」 | 15px Bold、#1E1B4B |
+| 「小計 (5名)」行 | ラベル #6B7280 ＋ 値 #1E1B4B、space-between |
+| 「割引」行 | 同形式、値「−¥0」 |
+| 区切り線 | 1px #E5E7EB |
+| 「合計金額」 | 13px Regular、#6B7280 |
+| 「¥440,000」 | 24px Bold、#DC2626、右揃え |
+| 割引コード入力 | h=40、背景 #F7F5FF、ボーダー #DDD6FE、radius 8px、プレースホルダー「コードを入力」 |
+| 「注文を確定する」 | 全幅、h=52、背景 #7C3AED、白 15px Bold、radius 10px |
+| サブリンク | 「カートに直接 / セミナー一覧に戻る」— 11px、#7C3AED、中央 |
+| 警告 | 「⚠ 返金・キャンセルポリシー…」— 背景 #FFFBEB、テキスト #D97706、radius 6px |
 
 ---
 
-## 6. Screen 4 — Success Popup (overlay on Checkout)
+## 6. 画面4 — 申し込み完了ポップアップ
 
-### 6.1 Overlay
+### 6.1 オーバーレイ
 ```
-position: absolute, full 1440×900
-bg: rgba(30,27,75,0.55)
+背景: rgba(30,27,75,0.55)
 backdrop-filter: blur(4px)
 ```
 
-### 6.2 Modal
+### 6.2 モーダル
 
 ```
-width: 480px
-bg: #FFFFFF
-radius: 20px
-padding: 40px
-centered (x=480, y=250 on 1440×900 canvas)
-shadow: 0px 24px 64px rgba(30,27,75,0.28)
+幅: 480px、背景: #FFFFFF、角丸: 20px、パディング: 40px
+シャドウ: 0px 24px 64px rgba(30,27,75,0.28)
 ```
 
-| Element | Spec |
+| 要素 | 仕様 |
 |---|---|
-| Top gradient strip | h=6px, full width, bg gradient #EC4899→#7C3AED, radius top |
-| Check circle | 80×80px, centered, bg gradient #EC4899→#7C3AED, "✓" 36px Bold white |
-| Main message | "ご予約が完了しました！" — 22px Bold, #1E1B4B, centered, mt=24 |
-| Sub message | "ご登録のメールアドレスに確認メールをお送りしました。" — 13px Regular, #6B7280, centered, mt=8 |
-| Event tag | bg #F5F3FF, radius 10px, h=44, padding 0 16px — "📅 キャッシュフロー最適化ワークショップ ・ 5名" 12px Medium #4C1D95, mt=20 |
-| Back button | "一覧に戻る" — full width h=52, bg gradient #7C3AED→#4C1D95, text white 16px Bold, radius 12px, mt=16 |
-| Close × | 28×28 circle, bg #F3F4F6, text #9CA3AF, top-right of modal |
+| 上部グラデーションストリップ | h=6px、グラデーション #EC4899→#7C3AED、上角丸 |
+| チェック円 | 80×80px、中央、グラデーション #EC4899→#7C3AED、「✓」36px Bold 白 |
+| メインメッセージ | 「ご予約が完了しました！」— 22px Bold、#1E1B4B、中央、mt=24 |
+| サブメッセージ | 「ご登録のメールアドレスに確認メールをお送りしました。」— 13px Regular、#6B7280、中央 |
+| イベントタグ | 背景 #F5F3FF、radius 10px、h=44 — 「📅 キャッシュフロー最適化ワークショップ ・ 5名」12px Medium #4C1D95 |
+| 「一覧に戻る」 | 全幅、h=52、グラデーション背景 #7C3AED→#4C1D95、白 16px Bold、radius 12px |
+| 閉じる × | 28×28 円、背景 #F3F4F6、テキスト #9CA3AF、右上 |
 
 ---
 
-## 7. Image Placeholder Strategy
+## 7. 画像プレースホルダー戦略
 
-Since real photos cannot be embedded in Figma via code, use these gradient strategies:
-
-| Card type | Gradient | Overlay |
+| カードタイプ | グラデーション | オーバーレイ |
 |---|---|---|
-| 投資 / Financial | `#1E1B4B → #312E81` | White candlestick chart lines at 25% opacity |
-| マーケティング | `#0C4A6E → #0E7490` | Abstract wave lines at 20% opacity |
-| リーダーシップ | `#1F2937 → #374151` | Diagonal grid at 15% opacity |
-| アウトドア | `#14532D → #166534` | Horizontal terrain lines at 20% opacity |
-| 写真 / Photo | `#1C1917 → #292524` | Camera aperture shape at 20% opacity |
-| テクノロジー | `#0F172A → #1E3A5F` | Circuit/dot pattern at 20% opacity |
-| ビジネス | `#18181B → #3F3F46` | Abstract building silhouette at 20% opacity |
+| 投資・金融 | `#1E1B4B → #312E81` | 白ローソク足チャートライン、25%不透明度 |
+| マーケティング | `#0C4A6E → #0E7490` | 抽象的な波線、20%不透明度 |
+| リーダーシップ | `#1F2937 → #374151` | 斜めグリッド、15%不透明度 |
+| アウトドア | `#14532D → #166534` | 水平地形ライン、20%不透明度 |
+| 写真 | `#1C1917 → #292524` | カメラ絞り形状、20%不透明度 |
+| テクノロジー | `#0F172A → #1E3A5F` | 回路・ドットパターン、20%不透明度 |
+| ビジネス | `#18181B → #3F3F46` | 抽象的なビル シルエット、20%不透明度 |
 
 ---
 
-## 8. Designer Notes
+## 8. Figmaフローコネクター
 
-1. **Font**: Use "Noto Sans JP" throughout. Load weights 400, 500, 600, 700, 900.
-2. **Image fills**: Use gradient placeholders per section 7. Do NOT use solid flat colors.
-3. **Shadows**: Apply shadows exactly as specified — they define depth hierarchy.
-4. **Purple theme**: ALL interactive elements (buttons, active states, prices) use `#7C3AED`.
-5. **Card grid**: 3 columns with `calc((content-width - 40px) / 3)` each, 20px gap.
-6. **Sidebar sticky**: Both detail and checkout sidebars use `shadow-panel` to stand out from bg.
-7. **Step numbers**: Checkout steps use filled purple circles with white number — NOT text labels only.
-8. **Accordion**: Notes section collapsed by default (h=56px), show "∨" arrow right-aligned.
-9. **Input fields**: All inputs use bg `#F9FAFB` (off-white) with `#E5E7EB` border — NOT pure white.
-10. **Page bg**: Content area background is `#EEEAF5` (light lavender) — NOT pure white or plain gray.
+### 8.1 画面遷移
 
----
-
-## 9. Icon & Element Centering Rules
-
-> **CRITICAL** — misaligned icons are the most visible quality issue. Follow these rules exactly.
-
-### 9.1 Success Popup Check Icon
-
-```
-Circle: 80×80px, centered horizontally in modal (modal w=480 → x=200)
-Checkmark "✓": MUST be visually centered inside the circle
-  - fontSize: 40px
-  - Use figma auto-layout or manual offset:
-    x = circle.x + (80 - textWidth) / 2
-    y = circle.y + (80 - fontSize*0.75) / 2
-  - Approximate offset: x=216, y=54 (adjust after rendering to ensure visual center)
-  - Do NOT place at circle.x directly — text origin is top-left, not center
-```
-
-### 9.2 Button Text Centering
-
-All button text must be horizontally centered:
-```
-textX = (buttonWidth - textWidth) / 2
-textY = (buttonHeight - fontSize) / 2
-```
-
-Do NOT hardcode x values. Measure text width after creation, then reposition.
-
-### 9.3 Tab Text Centering
-
-Each tab text must be centered within its tab frame:
-```
-textX = (tabWidth - textWidth) / 2
-textY = (tabHeight - fontSize) / 2
-```
-
-### 9.4 Pagination Numbers
-
-Number text in each page button must be centered:
-```
-circle 36×36 → text x = (36 - charWidth) / 2, y = (36 - fontSize) / 2
-```
-
----
-
-## 10. Empty Section Hints
-
-> Any section that appears empty MUST contain a visible hint/placeholder. No blank white boxes.
-
-| Section | When empty | What to show |
-|---|---|---|
-| Event card image | Always (no real photo) | Gradient per section 7 + category icon overlay |
-| グループ情報 accordion | Collapsed | Show header row only with "∨" — do NOT leave body empty |
-| Participant form extra rows | Rows 2–3 | Show input outlines with gray placeholder text (氏名、メール…) |
-| Seat calendar empty cells | Available slots | Show cell bg `#7C3AED` with seat code "A-11" label |
-| Discount code field | Empty | Placeholder text "コードを入力" in #9CA3AF |
-| Payment card fields | Empty | Placeholder: "0000 0000 0000 0000" / "MM/YY" / "CVV" / "カード名義" |
-| Right sidebar below button | Gap | Add "✅ 安全なオンライン決済" badge + sub-links — never leave blank |
-
-**Instructor photo placeholder:**
-```
-Circle 72×72, gradient #4C1D95→#6D28D9
-Add "T" initial letter centered in white 24px Bold
-→ simulates real avatar without actual photo
-```
-
-**Event thumbnail overlay text:**
-```
-Each card gradient should include a subtle category label centered:
-Position: centered in image area, white text 13px Medium, opacity 0.35
-Example: "投資" centered on the dark gradient
-→ makes gradients look intentional, not empty
-```
-
----
-
-## 11. Alignment & Spacing Rules
-
-> All elements must snap to the 8px grid. No arbitrary pixel offsets.
-
-### 11.1 Vertical rhythm
-
-```
-Section card gap:    16px
-Inner card padding:  24px (top/left/right), 20px (bottom)
-Label → content gap: 12px
-Row item gap:        8px
-```
-
-### 11.2 Text alignment within cards
-
-```
-All section headers:  x=20, y=20 (from card top-left)
-All body content:     x=20, y=48 (below header)
-Right-aligned values: x = cardWidth - 20 - textWidth
-```
-
-### 11.3 Left column width
-
-```
-Screen 1 content:  sidebar 220px | gap 24px | cards fill remaining
-Screen 2 content:  left col 1020px | gap 40px | sidebar 340px
-Screen 3 content:  form col 960px  | gap 40px | panel 340px
-Total used: 960+40+340 = 1340px (within 1360px content width ✓)
-```
-
-### 11.4 Consistent horizontal padding
-
-All top-level sections start at `x=40` from frame left edge.
-Right-side sidebars/panels start at `x=1060` (= 40 + 1020 left + 40 gap for S2/S3 with narrower left col start at 40: 40+960+40=1040... use x=1060 to match 1440-340-40=1060).
-
----
-
-## 12. Figma Flow Connectors
-
-> After building all 4 screens, add connector arrows between frames to show the user navigation flow. Use Figma's built-in connector tool or create arrow frames manually.
-
-### 12.1 Connector specifications
-
-```
-Style:     Arrow line with filled arrowhead
-Color:     #7C3AED (primary purple)
-Stroke:    2px
-Arrowhead: filled triangle, size 12px
-Label bg:  white pill, border #7C3AED, text #7C3AED 12px Medium
-```
-
-### 12.2 Flow connections
-
-| From | Trigger element | To | Label |
+| 遷移元 | トリガー | 遷移先 | ラベル |
 |---|---|---|---|
-| Screen 1 — Event List | "詳細を見る" button on any card | Screen 2 — Event Detail | `クリック: 詳細を見る` |
-| Screen 2 — Event Detail | "今すぐ予約する" (purple CTA button) | Screen 3 — Checkout | `クリック: 今すぐ予約する` |
-| Screen 3 — Checkout | "注文を確定する" (confirm button in right panel) | Screen 4 — Success Popup | `クリック: 注文を確定する` |
-| Screen 4 — Success Popup | "一覧に戻る" button | Screen 1 — Event List | `クリック: 一覧に戻る` |
-| Screen 1 — Hero Banner | CTA button "今すぐ申し込む →" | Screen 2 — Event Detail | `クリック: ヒーローCTA` |
+| 画面1 | 「詳細を見る」カードボタン | 画面2 | `クリック: 詳細を見る` |
+| 画面2 | 「今すぐ予約する」CTA | 画面3 | `クリック: 今すぐ予約する` |
+| 画面3 | 「注文を確定する」右パネル | 画面4 | `クリック: 注文を確定する` |
+| 画面4 | 「一覧に戻る」ボタン | 画面1 | `クリック: 一覧に戻る` |
+| 画面1 ヒーロー | 「今すぐ申し込む →」CTA | 画面2 | `クリック: ヒーローCTA` |
 
-### 12.3 Connector placement
+### 8.2 コネクタースタイル
 
 ```
-Connectors run BETWEEN frames, not inside them.
-Position arrows at canvas level (page children), not inside any frame.
-Route: bottom or right edge of source frame → top or left edge of target frame
-Use diagonal routing if frames are side-by-side.
-
-Canvas layout (left→right):
-Screen 1 (x=0) ──→ Screen 2 (x=1540) ──→ Screen 3 (x=3080) ──→ Screen 4 (x=4620)
-
-Primary flow arrow: horizontal, y = midpoint of each frame
-Return arrow (Screen 4 → Screen 1): arc above all frames, y = -120 from top
+色: #7C3AED、線幅: 2px、矢印: 塗りつぶし三角 12px
+ラベルピル: 白背景、ボーダー #7C3AED、テキスト #7C3AED 11px Medium、radius 9999px、パディング 4px 10px
 ```
 
-### 12.4 Flow label style
+### 8.3 キャンバスレイアウト
 
-Each connector has a floating label pill:
 ```
-bg: #FFFFFF
-border: 1px solid #7C3AED
-text: #7C3AED, 11px Medium
-padding: 4px 10px
-radius: 9999px
-position: midpoint of connector line, offset y=-16
+画面1 (x=0) ──→ 画面2 (x=1540) ──→ 画面3 (x=3080) ──→ 画面4 (x=4620)
+戻り矢印（画面4 → 画面1）: 全フレーム上方にアーク、y = -120
 ```
-
-### 12.5 How to add in Figma (manual steps for designer)
-
-After all screens are built:
-1. Select the Connector tool (shortcut: `C` in Figma desktop)
-2. Click the source element → drag to target frame
-3. Style the connector: color `#7C3AED`, stroke 2px, arrowhead filled
-4. Add a text label near the connector midpoint
-5. Group each connector + label as `Flow / [action name]`
 
 ---
 
-## 13. Figma Screen URLs
+## 9. デザイナーへの注意事項
 
-> **Figma file:** `ES-Kitchen` · File key: `VKAAOyoSPvgoB3H2qdeeV3` · Page: **AI DESIGN (New member)**
+1. **フォント**: Noto Sans JP — ウェイト 400、500、600、700、900 を使用
+2. **画像フィル**: セクション7のグラデーションプレースホルダーを使用 — 単色フラット塗りは不可
+3. **パープルテーマ**: すべてのインタラクティブ要素に `#7C3AED` を使用
+4. **ページ背景**: `#EEEAF5`（薄いラベンダー）— 白や無地グレーは不可
+5. **シャドウ**: 指定通り正確に適用 — 奥行き階層を定義する重要な要素
+6. **ボタンテキスト**: 水平中央揃え — テキスト幅を計測し、x座標はハードコードしない
+7. **タブテキスト**: タブフレーム内で中央揃え
+8. **ステップインジケーター**: 白数字入り紫塗り円 — テキストラベルのみは不可
+9. **入力フィールド**: 背景 `#F9FAFB`、ボーダー `#E5E7EB` — 純白は不可
+10. **空白ボックス禁止**: すべてのセクションに可視コンテンツまたはプレースホルダーを配置
 
-| Screen | Node ID | URL |
-|---|---|---|
-| Screen 1 — Event List | `24012:87271` | https://www.figma.com/design/VKAAOyoSPvgoB3H2qdeeV3/ES-Kitchen?node-id=24012-87271 |
-| Screen 2 — Event Detail | `24012:88096` | https://www.figma.com/design/VKAAOyoSPvgoB3H2qdeeV3/ES-Kitchen?node-id=24012-88096 |
-| Screen 3 — Checkout | `24012:88302` | https://www.figma.com/design/VKAAOyoSPvgoB3H2qdeeV3/ES-Kitchen?node-id=24012-88302 |
-| Screen 4 — Success Popup | `24012:88829` | https://www.figma.com/design/VKAAOyoSPvgoB3H2qdeeV3/ES-Kitchen?node-id=24012-88829 |
+> **Figma出力先:** ファイル `ES-Kitchen`（キー: `VKAAOyoSPvgoB3H2qdeeV3`）· ページ: **AI DESIGN**
+
+>
+> **描画対象画面（全4画面）:**
+> 1. `VU_EVNT_001` — イベント一覧 (List)
+> 2. `VU_EVNT_002` — イベント詳細 (Detail)
+> 3. `VU_EVNT_003` — チェックアウト (Wizard)
+> 4. `VU_EVNT_004` — 申し込み完了ポップアップ (Modal)
+>
+> **参照画像（Figma AI DESIGNページにアップロード済み）:**
+> - ノード `24882:356942` — イベント一覧画面 スクリーンショット参照
+> - ノード `24882:356943` — イベント詳細画面 スクリーンショット参照
+> - ノード `24882:356944` — チェックアウト画面 スクリーンショット参照
+> - ノード `24882:356945` — 講師アバター用プレースホルダー画像
+> - ノード `24882:356946` — 実装アプリ スクリーンショット（カードデザイン参照用）

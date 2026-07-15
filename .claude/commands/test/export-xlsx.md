@@ -2,30 +2,31 @@
 description: Export markdown artifact ra file .xlsx. test-cases.md dùng template thật (Web/App, giữ dropdown); các artifact khác (analysis.md, plan-tcs.md...) mỗi ## section thành 1 sheet, table format chuẩn, <br> thành newline thật. Dùng sau khi review xong artifact.
 ---
 
-Export file `.md` ra `.xlsx` ready import Google Sheets.
+`.md`ファイルを`.xlsx`にエクスポート（Google Sheetsインポート対応）。
+日本語コンテンツを完全サポート。
 
-## Cách dùng
+## 使い方
 
 ```
-/export-xlsx <đường dẫn file .md> [web|app]
+/export-xlsx <.mdファイルのパス> [web|app]
 ```
 
-Tham số `web`/`app` **chỉ cần khi export `test-cases.md`** (để chọn đúng template).
-Các artifact khác (`analysis.md`, `plan-tcs.md`...) không cần và không dùng tham số này.
+`web`/`app`パラメータは **`test-cases.md`のエクスポート時のみ必要**（テンプレート選択のため）。
+他のアーティファクト（`analysis.md`、`plan-tcs.md`...）にはこのパラメータは不要。
 
-Ví dụ:
+例:
 ```
 /export-xlsx testing/login/test-cases.md web
 /export-xlsx testing/login/test-cases.md app
 /export-xlsx testing/login/analysis.md
 ```
 
-## Thực thi
+## 実行手順
 
-1. Xác định đường dẫn file `.md` từ input của user (tuyệt đối hoặc tương đối từ root project)
-2. Kiểm tra file tồn tại
-3. **Nếu file là `test-cases.md` và user chưa chỉ định `web`/`app` trong prompt** → hỏi user: "Xuất theo template Web hay App?" trước khi chạy script. Không đoán.
-4. Chạy script — resolve python3 theo thứ tự ưu tiên:
+1. ユーザー入力から`.md`ファイルのパスを特定（絶対パスまたはプロジェクトルートからの相対パス）
+2. ファイルの存在を確認
+3. **ファイルが`test-cases.md`でユーザーが`web`/`app`を指定していない場合** → ユーザーに確認: "Webテンプレートで出力しますか、それともAppテンプレートですか？" スクリプト実行前に確認すること。推測しないこと。
+4. スクリプトを実行 — python3を以下の優先順位で解決:
    - `~/.venvs/qa-tools/bin/python3` (venv riêng của dự án, nếu tồn tại)
    - `python3` (system fallback)
 
@@ -40,32 +41,33 @@ $PYTHON .claude/scripts/md_to_xlsx.py <file_path> <web|app>
 $PYTHON .claude/scripts/md_to_xlsx.py <file_path>
 ```
 
-5. Báo kết quả: đường dẫn file `.xlsx` vừa tạo (cùng thư mục với file `.md` input)
+5. 結果を報告: 作成された`.xlsx`ファイルのパス（入力`.md`ファイルと同じディレクトリ）
 
-## Output format
+## 出力フォーマット
 
-### `test-cases.md` (dùng template thật `template/*_Testcase_ForWeb|ForApp_V3.0.xlsx`)
+### `test-cases.md`（テンプレート `template/*_Testcase_ForWeb|ForApp_V3.0.xlsx` を使用）
 
-- Load nguyên workbook template (Web hoặc App) làm base — giữ nguyên `Test view point`, dropdown/data validation có sẵn
-- Mỗi `##` section **có bảng TC** (cột `ID` + `Test Scenario`) → 1 sheet riêng, clone từ sheet `Screen name` gốc (giữ nguyên dropdown), tên sheet lấy theo heading (bỏ số thứ tự đầu, cắt tối đa 31 ký tự). Sheet evidence tương ứng (`<tên sheet>_evidence`) đi kèm ngay sau mỗi sheet TC
-- TC data map vào đúng cột theo **tên header** (không theo thứ tự cột)
-- Section **không phải bảng TC** (VD `Test Data Reference`, ghi chú...) → vẫn xuất thành sheet (kiểu generic, giống artifact khác) nhưng **chèn ở cuối workbook**, sau tất cả sheet TC — không đưa vào `Summary`
-- `Summary!C4, C5, ...`: tự điền tên từng sheet TC theo đúng thứ tự — formula "TCs plan" có sẵn trong template (`COUNTA`/`INDIRECT` theo tên sheet) tự đếm lại, kể cả khi QC sửa TC thủ công sau này. Hyperlink quick-nav ở `C4` (nếu có) được cập nhật trỏ đúng sheet mới
-- Dropdown (Result, Bug type, Bug Roots) và công thức "No." chỉ có sẵn tới dòng 97 (fixed range theo template gốc); `Summary` chỉ hỗ trợ tối đa 14 sheet TC (dòng 4–17) — vượt quá sẽ được báo trong output nhưng không tự mở rộng
-- Cột OK/NG/Pending và `Test view point` giữ nguyên để QC tự điền khi thực thi — script không tự tính
+- テンプレートワークブック（WebまたはApp）をベースとして読み込み — `Test view point`、既存のドロップダウン/データ検証を維持
+- **TCテーブルがある** `##` セクション（`ID` + `Test Scenario` 列）→ 個別シートを作成、元の`Screen name`シートからクローン（ドロップダウン維持）、シート名はheadingから取得（先頭の連番を除く、最大31文字）。対応するevidenceシート（`<シート名>_evidence`）は各TCシートの直後に追加
+- TCデータは**ヘッダー名**（列順序ではなく）に基づいて正しい列にマッピング
+- **TCテーブル以外のセクション**（`Test Data Reference`、メモなど）→ シートとして出力（genericスタイル）するが**ワークブックの末尾**に挿入、`Summary`には含めない
+- `Summary!C4, C5, ...`: 各TCシート名を正しい順序で自動入力 — テンプレートの"TCs plan"数式（`COUNTA`/`INDIRECT`）がシート名に基づいて自動集計。QCが後でTCを手動修正した場合も対応。`C4`のhyperlinkクイックナビ（存在する場合）は新しいシートを正しく指すように更新
+- ドロップダウン（Result、Bug type、Bug Roots）と"No."数式は97行目まで対応（テンプレートの固定範囲）；`Summary`は最大14TCシート（4〜17行目）をサポート — 超過した場合は出力で通知するが自動拡張しない
+- OK/NG/PendingとTest view pointの列はQCが実行時に手動入力するため、スクリプトは自動計算しない
 
-### Artifact khác (generic)
+### その他のアーティファクト（generic）
 
-- Mỗi `##` / `###` heading → 1 sheet riêng (tên sheet = tên heading, tối đa 31 ký tự)
-- Free text (Summary, ghi chú...) → hiển thị phía trên bảng trong cùng sheet, font italic
-- Bảng markdown → Excel table: header bold nền `#46BDC6`, freeze row 1, wrap text, border
-- Column width tự động, capped 55 ký tự
+- `##` / `###` headingごと → 個別シート（シート名 = heading名、最大31文字）
+- フリーテキスト（Summary、メモなど）→ 同シートのテーブル上部に斜体フォントで表示
+- markdownテーブル → Excelテーブル: ヘッダー太字+`#46BDC6`背景、1行目固定、テキスト折り返し、罫線
+- 列幅は自動調整、最大55文字
 
-### Chung
+### 共通
 
-- `<br>` trong cell → newline thật (Alt+Enter style)
+- セル内の`<br>` → 実際の改行（Alt+Enterスタイル）
+- 日本語テキストのエンコーディングは完全サポート
 
-## Lưu ý
+## 注意事項
 
-- File `.xlsx` ghi đè nếu đã tồn tại cùng tên
-- Nếu script báo lỗi `ModuleNotFoundError: openpyxl`, chạy: `python3 -m venv ~/.venvs/qa-tools && ~/.venvs/qa-tools/bin/pip install openpyxl`
+- 同名の`.xlsx`ファイルが存在する場合は上書き
+- `ModuleNotFoundError: openpyxl`エラーが発生した場合: `python3 -m venv ~/.venvs/qa-tools && ~/.venvs/qa-tools/bin/pip install openpyxl` を実行

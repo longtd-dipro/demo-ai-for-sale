@@ -1,23 +1,14 @@
 import type { Metadata } from 'next'
 import ReduxProvider from '@/components/event-booking/ReduxProvider'
-import { Geist, Geist_Mono, Noto_Sans_JP } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { Toaster } from '@/components/ui/toaster'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
-const notoSansJP = Noto_Sans_JP({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
-  display: "swap",
-  variable: "--font-noto-sans-jp",
-});
+const notoSansJP = { variable: '--font-noto-sans-jp' };
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
+  title: 'イベント予約 | Hapaniss',
+  description: 'セミナー・イベントを検索・予約できるプラットフォーム',
+  generator: 'Next.js',
   icons: {
     icon: [
       {
@@ -46,7 +37,6 @@ export default function RootLayout({
     <html lang="en" className={notoSansJP.variable} suppressHydrationWarning>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <ReduxProvider>{children}</ReduxProvider>
-        <Analytics />
         <Toaster />
       </body>
     </html>

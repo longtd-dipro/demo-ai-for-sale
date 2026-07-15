@@ -121,7 +121,7 @@ function EventDetailContent() {
                 <div className="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between">
                     <Link href="/events" className="flex items-center text-sm font-bold text-slate-600 hover:text-[#8770FF] transition-colors">
                         <ArrowLeft className="w-4 h-4 mr-2" />
-                        セミナー検索に戻る
+                        ＜ セミナー一覧に戻る
                     </Link>
                     <div className="flex items-center gap-4">
                         <Link

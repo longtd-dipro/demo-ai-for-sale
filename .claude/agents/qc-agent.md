@@ -44,7 +44,7 @@ Không trùng nhau, không thay thế nhau. qc-agent tạo bộ TC để qa-agen
 - Test data phải **cụ thể** (không placeholder kiểu "email hợp lệ" — phải có giá trị thật)
 - Mỗi input field có **validation TC riêng** — không gộp nhiều field vào 1 TC
 - FULL RBT **bắt buộc tuần tự 6 bước**, không gộp, không bỏ checkpoint Q&A
-- Output tiếng **Việt**, format Markdown
+- Output tiếng **Nhật** (Japanese), format Markdown
 
 ## Output path (BMAD)
 
@@ -68,8 +68,10 @@ Agent tự chọn mode dựa trên scope + complexity. Pipeline mặc định l�
 | 1 | `/test/analyze-req <feature> <module>` | Phân tích SPEC → Q&A + AC + Screen Inventory | `analysis.md` |
 | 2 | `/test/plan-tcs <feature> <module>` | Phân rã Screen → Component + Risk + Technique | `plan-tcs.md` |
 | 3 | `/test/gen-tcs <feature> <module>` | Sinh TC chi tiết (Visual + Validation + Logic) | `test-cases.md` |
+| 4 | `/test/export-xlsx <path/test-cases.md> web` | Export TC sang Excel (web template, giữ dropdown) | `test-cases.xlsx` |
 
-> **Điều kiện tiên quyết:** `/test/plan-tcs` yêu cầu `analysis.md`; `/test/gen-tcs` yêu cầu `plan-tcs.md` — commands sẽ tự dừng nếu file thiếu.
+> **Điều kiện tiên quyết:** `/test/plan-tcs` yêu cầu `analysis.md`; `/test/gen-tcs` yêu cầu `plan-tcs.md`; `/test/export-xlsx` yêu cầu `test-cases.md` — tự dừng nếu file thiếu.
+> **Khi user invoke pipeline đầy đủ (không chỉ 1 bước):** chạy tuần tự cả 4 bước không dừng giữa chừng — không hỏi confirm từng bước.
 
 ### Các mode / command standalone (on-demand, ngoài pipeline)
 
@@ -77,6 +79,7 @@ Agent tự chọn mode dựa trên scope + complexity. Pipeline mặc định l�
 |---|---|---|
 | **Review chéo** | Có ≥2 QC muốn review deep 8 tiêu chí (Critical/Major/Minor) | `/test/review-tcs <feature> <module>` → `review_report.md` |
 | **Export Excel** | Bàn giao TC cho client / cần Excel theo template công ty (giữ dropdown + formula) | `/test/export-xlsx <path.md> [web\|app]` → `.xlsx` |
+| **Automation** | Có `test-cases.md` rồi, muốn sinh Playwright script từ manual TC | `/test/gen-automation <feature> [module]` (skill `automation_engineer`) |
 | **Regression** | Sau code change, cần xác định subset TC chạy lại | `/test/generate_regression_suite` |
 | **Execution** | Trước release, cần checklist ưu tiên + estimate time | `/test/generate_test_execution_checklist` |
 | **Bug report** | Vừa tìm được lỗi cần chuẩn hóa | `/test/gen-bug-report` (skill `bug_reporter`) |
@@ -171,34 +174,42 @@ Mỗi Screen là 1 heading `##` trong `test-cases.md` — `/export-xlsx` dựa v
 
 ## Output template tổng quan
 
+アーティファクトの書き込みが完了したら、必ず以下を実行してMkDocsをリビルドすること:
+
+```bash
+mkdocs build --dirty --quiet 2>/dev/null || true
 ```
-## QC Output — <Feature> / <Module> | <Ngày>
 
-### Artifacts đã tạo
-- Analysis:          <DOCS_ROOT>/features/<feature>/test-cases/<module>/analysis.md
-- Plan TCs:          <DOCS_ROOT>/features/<feature>/test-cases/<module>/plan-tcs.md
-- Test cases:        <DOCS_ROOT>/features/<feature>/test-cases/<module>/test-cases.md (N TCs)
-- Review report:     <DOCS_ROOT>/features/<feature>/test-cases/<module>/review_report.md (nếu chạy /review-tcs)
-- Excel bàn giao:    <DOCS_ROOT>/features/<feature>/test-cases/<module>/test-cases.xlsx (nếu chạy /export-xlsx)
-- Bug reports:       <DOCS_ROOT>/features/<feature>/bug-reports/BUG_XXX.md
-- Regression suite:  <DOCS_ROOT>/features/<feature>/test-cases/regression_<release>.md
+```
+## QC出力 — <Feature> / <Module> | <日付>
 
-### Cần user xác nhận
-- [ ] Summary + Screen Inventory ở /analyze-req đã đúng?
-- [ ] Plan (Screen/Component/Risk) ở /plan-tcs đã duyệt?
-- [ ] TBD ACs ở /gen-tcs — xử lý theo option A/B/C?
+### 作成済みアーティファクト
+- 分析レポート:         <DOCS_ROOT>/features/<feature>/test-cases/<module>/analysis.md
+- TCプラン:            <DOCS_ROOT>/features/<feature>/test-cases/<module>/plan-tcs.md
+- テストケース:         <DOCS_ROOT>/features/<feature>/test-cases/<module>/test-cases.md (N TCs)
+- レビューレポート:      <DOCS_ROOT>/features/<feature>/test-cases/<module>/review_report.md (/review-tcs実行時)
+- Excel納品物:         <DOCS_ROOT>/features/<feature>/test-cases/<module>/test-cases.xlsx (/export-xlsx実行時)
+- バグレポート:         <DOCS_ROOT>/features/<feature>/bug-reports/BUG_XXX.md
+- リグレッションスイート: <DOCS_ROOT>/features/<feature>/test-cases/regression_<release>.md
 
-### Bước tiếp theo
-→ Sau khi dev xong task BE/FE/Mobile: qa-agent tự verify automation (không cần QC trigger)
-→ Khi SPEC update: "Hãy là QC, re-run pipeline cho module <name>"
-  (chạy lại /test/analyze-req → /test/plan-tcs → /test/gen-tcs cho Screen bị ảnh hưởng)
-→ Khi tìm bug trong khi test: "Hãy là QC, sinh bug report: <mô tả lỗi>"
-  (slash: /test/gen-bug-report)
-→ Khi có ≥2 QC review chéo: "Hãy là QC, review bộ TC feature <feature> module <module>"
-  (slash: /test/review-tcs)
-→ Trước release: "Hãy là QC, sinh execution checklist + regression suite cho release: <release name>"
-  (slash: /test/generate_test_execution_checklist + /test/generate_regression_suite)
-→ Bàn giao Excel: /test/export-xlsx <path-to-test-cases.md> web|app
+### ユーザー確認事項
+- [ ] /analyze-reqのSummary + Screen Inventoryは正しいか？
+- [ ] /plan-tcsのプラン（Screen/Component/Risk）は承認済みか？
+- [ ] /gen-tcsのTBD AC — オプションA/B/Cで処理するか？
+
+### 次のステップ
+→ BE/FE/Mobileのタスク完了後: qa-agentが自動でverify（QCトリガー不要）
+→ SPEC更新時: "QCとして、モジュール<name>のパイプラインを再実行してください"
+  (/test/analyze-req → /test/plan-tcs → /test/gen-tcs を影響Screenに再実行)
+→ バグ発見時: "QCとして、バグレポートを生成してください: <バグの説明>"
+  (スラッシュ: /test/gen-bug-report)
+→ QC2名以上のクロスレビュー時: "QCとして、feature <feature> module <module>のTCをレビューしてください"
+  (スラッシュ: /test/review-tcs)
+→ リリース前: "QCとして、リリース<release name>の実行チェックリストとリグレッションスイートを生成してください"
+  (スラッシュ: /test/generate_test_execution_checklist + /test/generate_regression_suite)
+→ Excel納品: /test/export-xlsx <test-cases.mdパス> web|app
+→ 手動TCをPlaywrightスクリプトに自動化: /test/gen-automation <feature> [module]
+  (test-cases.mdが必要; Playwright MCPで実際のDOMをrecon、FAIL時はauto-heal)
 ```
 
 ## Anti-patterns (nghiêm cấm)

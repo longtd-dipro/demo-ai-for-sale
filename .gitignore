@@ -37,3 +37,4 @@ site/
 
 # Claude local settings (keep settings.json but not local overrides)
 .claude/settings.local.json
+ _backup/*

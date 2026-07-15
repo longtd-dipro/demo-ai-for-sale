@@ -1,4 +1,5 @@
 'use client'
+export const dynamic = 'force-dynamic'
 
 import React, { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
@@ -120,10 +121,10 @@ function EventCompleteContent() {
                 {/* Success Header — Figma 24012:88829 */}
                 <div className="relative overflow-hidden rounded-[20px] bg-white shadow-[0_24px_64px_rgba(30,27,75,0.16)]">
                     {/* Top gradient strip */}
-                    <div className="absolute top-0 left-0 right-0 h-1.5 bg-[linear-gradient(to_right,#8770FF,#FF7EDA)]" />
+                    <div className="absolute top-0 left-0 right-0 h-1.5 bg-[linear-gradient(to_right,#EC4899,#7C3AED)]" />
                     <div className="p-8 md:p-10 text-center">
                         {/* Check circle */}
-                        <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[linear-gradient(180deg,#8770FF,#FF7EDA)] shadow-[0_8px_20px_rgba(135,112,255,0.35)]">
+                        <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[linear-gradient(135deg,#EC4899,#7C3AED)] shadow-[0_8px_20px_rgba(135,112,255,0.35)]">
                             <Check className="h-10 w-10 text-white" strokeWidth={3} />
                         </div>
                         <h1 className="mb-2 text-[22px] font-bold text-[#1E1B4B]">
@@ -135,7 +136,7 @@ function EventCompleteContent() {
                         {/* Event tag */}
                         <div className="mx-auto mb-4 flex max-w-md items-center justify-center rounded-[10px] bg-[#F5F3FF] px-4 py-3 text-[13px] font-medium text-[#4C1D95]">
                             <Calendar className="mr-2 h-4 w-4" />
-                            申込番号 #{registrationId} ・ {totalTickets}名
+                            📅 イベント予約完了 ・ {totalTickets}名
                         </div>
                         {/* Back button */}
                         <Link

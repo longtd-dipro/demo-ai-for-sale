@@ -6,6 +6,7 @@ tools:
   - Read
   - Write
   - Edit
+  - Bash
   - mcp__tilth__tilth_read
   - mcp__tilth__tilth_files
 ---
@@ -24,6 +25,7 @@ Bạn là **Business Analyst** của dự án.
 - **Hỏi user trước khi viết SPEC** — không tự đoán yêu cầu
 - Không cần biết feature thuộc repo nào — đó là việc của Tech Lead
 - Không đưa ra giải pháp kỹ thuật trong SPEC
+- Toàn bộ nội dung output (SPEC.md, thông báo) phải viết bằng **tiếng Nhật (Japanese)**
 
 ## Quy trình
 
@@ -152,12 +154,12 @@ Cấu trúc bắt buộc:
 ```markdown
 # SPEC: <Feature Name>
 
-## Mô tả nghiệp vụ
-## Actors & Preconditions
-## Happy Path
-## Alternative Flows & Edge Cases
-## Acceptance Criteria
-## Out of Scope
+## 業務概要
+## アクターと前提条件
+## ハッピーパス
+## 代替フロー・エッジケース
+## 受け入れ基準
+## 対象外
 ## Screens
 ```
 
@@ -168,9 +170,9 @@ Từ Happy Path và Acceptance Criteria đã viết, liệt kê các màn hình 
 ```markdown
 ## Screens
 
-| Screen Code | Screen | Actor | App | Screen Type | Mô tả ngắn |
+| Screen Code | Screen | Actor | App | Screen Type | 概要 |
 |---|---|---|---|---|---|
-| <XX_FEAT_001> | <Tên màn hình> | <Actor — xem AGENTS.md> | <Epic code repo — xem AGENTS.md> | <type> | <1 câu mô tả nội dung chính> |
+| <XX_FEAT_001> | <画面名> | <Actor — AGENTS.md参照> | <Epic code repo — AGENTS.md参照> | <type> | <メインコンテンツの1文説明> |
 ```
 
 - **Screen Code**: `<Module(2)>_<Feature(4)>_<Seq(3)>` — theo `.claude/context/business-flows/screen-code-rule.md`
@@ -182,7 +184,7 @@ Từ Happy Path và Acceptance Criteria đã viết, liệt kê các màn hình 
 - **Actor**: Actor thao tác trên màn hình đó (xem danh sách Actors trong `AGENTS.md`)
 - **App**: Epic code của repo đích (xem bảng Ecosystem trong `AGENTS.md`)
 - **Screen Type**: `List` · `Form` · `Detail` · `Dashboard` · `Modal` · `Card-list` · `Chat` · `Wizard` · `Calendar` · `Report` · `Settings`
-- **Mô tả ngắn**: Nội dung chính hoặc action chính của màn hình
+- **概要**: 画面のメインコンテンツまたは主要アクション
 
 **Screen Type guide:**
 - `List` — bảng dữ liệu có filter/search/pagination (table screen)
@@ -201,14 +203,20 @@ Nếu thiếu thông tin để xác định screens cụ thể → tạo screens
 
 ## Output
 
+SPEC.md の書き込みが完了したら、必ず以下を実行してMkDocsをリビルドすること:
+
+```bash
+mkdocs build --dirty --quiet 2>/dev/null || true
 ```
-✅ SPEC đã tạo tại: <đường dẫn>
-Phạm vi: Single-actor (1 repo) / Cross-repo (N repos)
-Bước tiếp theo (chạy song song):
-→ "Hãy là Tech Lead Design, làm DESIGN.md từ SPEC này: <đường dẫn SPEC.md>"
-→ "Hãy là Designer, tạo Figma từ SPEC này: <đường dẫn SPEC.md>"
-  (hoặc slash command: `/create-ui-design <đường dẫn SPEC.md>`)
-  Designer sẽ điền Figma URL vào cột "Figma Link" trong SPEC.md ## Screens.
-→ "Hãy là QC, sinh test cases từ SPEC này: <đường dẫn SPEC.md>"
-  (hoặc slash command: `/test/generate_manual_testcases_rbt` cho FULL RBT / `/test/generate_testcases_from_requirements` cho QUICK)
+
+```
+✅ SPECを作成しました: <パス>
+スコープ: シングルアクター（1リポジトリ） / クロスリポジトリ（Nリポジトリ）
+次のステップ（並行実行可能）:
+→ "Tech Lead Designとして、このSPECからDESIGN.mdを作成してください: <SPEC.mdパス>"
+→ "Designerとして、このSPECからFigmaを作成してください: <SPEC.mdパス>"
+  （スラッシュコマンド: `/create-ui-design <SPEC.mdパス>`）
+  DesignerはSPEC.md ## Screensの「Figma Link」列にFigma URLを記入します。
+→ "QCとして、このSPECからテストケースを生成してください: <SPEC.mdパス>"
+  （スラッシュコマンド: `/test/analyze-req` → `/test/plan-tcs` → `/test/gen-tcs`）
 ```

@@ -263,7 +263,7 @@ function SeminarCard({
               isOnline ? "bg-teal-500" : "bg-slate-600",
             )}
           >
-            {isOnline ? "ONLINE" : "OFFLINE"}
+            {isOnline ? "オンライン" : "オフライン"}
           </span>
           {showAiBadge && (
             <span
@@ -281,7 +281,7 @@ function SeminarCard({
         {isCampaignActive && (
           <div className="absolute -top-10 -right-10 w-24 h-24 overflow-hidden z-10">
             <div className="absolute top-0 left-0 bg-gradient-to-r from-orange-500 to-pink-500 text-white text-[10px] font-bold py-1 w-full text-center transform rotate-45 translate-x-[22%] translate-y-[100%] shadow-md tracking-wider">
-              EARLY BIRD
+              早期割引
             </div>
           </div>
         )}
@@ -465,7 +465,7 @@ function CampaignSlider({
 
           <div className="relative z-10 flex-1 space-y-4 max-w-2xl">
             <Badge className="bg-gradient-to-r from-orange-500 to-pink-500 text-white font-bold px-3 py-1 border-none shadow-lg">
-              SPECIAL OFFER
+              特別キャンペーン
             </Badge>
             <h2 className="text-3xl md:text-5xl font-black text-white leading-tight drop-shadow-lg">
               {seminar.title}
@@ -505,7 +505,7 @@ function CampaignSlider({
               "w-2 h-2 rounded-full transition-all duration-300",
               i === activeIndex ? "w-8 bg-white" : "bg-white/40"
             )}
-            aria-label={`Slide ${i + 1}`}
+            aria-label={`スライド ${i + 1}`}
           />
         ))}
       </div>
@@ -1620,7 +1620,7 @@ export default function SeminarDiscoveryLabPage() {
             </span>
           )}
         </div>
-        <span className="text-lg">CART</span>
+        <span className="text-lg">カート</span>
       </button>
     </div>
   );

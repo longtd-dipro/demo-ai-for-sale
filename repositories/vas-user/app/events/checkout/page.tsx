@@ -398,7 +398,7 @@ export default function CartCheckoutPage() {
                     </div>
                   </div>
                   <Badge className="bg-emerald-50 text-emerald-600 border-none font-bold px-4 py-1 rounded-full text-[10px]">
-                    VERIFIED
+                    ✓ 確認済み
                   </Badge>
                 </CardContent>
               </Card>
@@ -635,7 +635,7 @@ export default function CartCheckoutPage() {
                       </div>
                       <div className="flex-1">
                         <p className="text-sm font-black text-slate-900">クレジットカード</p>
-                        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">Instant Access</p>
+                        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">申込後すぐに決済</p>
                       </div>
                       {paymentMethod === 'credit' && <div className="w-5 h-5 rounded-full bg-[#8770FF] flex items-center justify-center text-white text-[10px] font-black">✓</div>}
                     </div>
@@ -650,7 +650,7 @@ export default function CartCheckoutPage() {
                       </div>
                       <div className="flex-1">
                         <p className="text-sm font-black text-slate-900">銀行振込</p>
-                        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">Within 3 Days</p>
+                        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">後日マイページからお支払い</p>
                       </div>
                       {paymentMethod === 'bank' && <div className="w-5 h-5 rounded-full bg-[#8770FF] flex items-center justify-center text-white text-[10px] font-black">✓</div>}
                     </div>
@@ -784,7 +784,7 @@ export default function CartCheckoutPage() {
                     }}
                     className="w-full h-16 rounded-full font-black text-lg bg-[linear-gradient(137.55deg,#8770FF_6.17%,#A770FF_48.25%,#FF7EDA_93.83%)] hover:brightness-110 text-white shadow-[0_8px_13px_rgba(135,112,255,0.4)] transition-all hover:scale-[1.02] active:scale-[0.98] mt-4"
                   >
-                    {isValidating ? "確認中..." : "決済を確定する"}
+                    {isValidating ? "確認中..." : "注文を確定する"}
                   </Button>
                   <Button
                     variant="outline"
@@ -799,17 +799,17 @@ export default function CartCheckoutPage() {
                     カートに追加しセミナー一覧に戻す
                   </Button>
                   <p className="text-center text-[10px] font-bold text-slate-400 px-6 leading-relaxed">
-                    「申し込みを確定する」をクリックすることで、当サービスおよび支払い代行会社の<Link href="#" className="underline">利用規約</Link>に同意したものとみなされます。
+                    「注文を確定する」をクリックすることで、当サービスおよび支払い代行会社の<Link href="#" className="underline">利用規約</Link>に同意したものとみなされます。
                   </p>
                 </div>
 
                 <div className="p-6 bg-emerald-50 rounded-[24px] border border-emerald-100 space-y-2">
                   <div className="flex items-center gap-2 text-emerald-600 mb-1">
-                    <Badge variant="outline" className="bg-white border-emerald-200 text-[10px] font-black">SECURE</Badge>
-                    <span className="text-[10px] font-black uppercase tracking-widest">256-bit SSL</span>
+                    <Badge variant="outline" className="bg-white border-emerald-200 text-[10px] font-black">安全</Badge>
+                    <span className="text-[10px] font-black uppercase tracking-widest">安全な決済</span>
                   </div>
-                  <p className="text-[10px] font-bold text-emerald-800 leading-relaxed uppercase tracking-tighter opacity-80">
-                    EVERY TRANSACTION IS SECURELY PROCESSED AND MONITORED TO PREVENT FRAUD.
+                  <p className="text-[10px] font-bold text-emerald-800 leading-relaxed tracking-tighter opacity-80">
+                    ✅ 安全なオンライン決済を保証しています。すべての取引は暗号化により保護されます。
                   </p>
                 </div>
               </CardContent>
